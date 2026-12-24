@@ -1,0 +1,29 @@
+name: Sugerir melhoria
+description: Proponha uma funcionalidade para o MusicHub
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Que problema isso resolve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Como deveria funcionar?
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Área
+      options:
+        - Guitar Lab
+        - Practice Studio
+        - Songbook
+        - Setlists
+        - PWA / instalação
+        - Privacidade / dados
+        - Outra
