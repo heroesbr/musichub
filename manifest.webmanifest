@@ -1,0 +1,19 @@
+{
+  "name": "MusicHub — Personal Music Station",
+  "short_name": "MusicHub",
+  "description": "Painel musical pessoal com afinador, metrônomo, harmonia, Songbook e Practice Studio.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#070b14",
+  "theme_color": "#080d18",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

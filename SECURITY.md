@@ -1,11 +1,5 @@
-# Segurança e privacidade
+# Segurança
 
-## Reportar um problema
+Não envie senhas, tokens, cookies, backups pessoais ou dados privados para Issues ou Pull Requests.
 
-Não publique detalhes de vulnerabilidades, tokens, senhas, cookies, backups ou dados pessoais em Issues públicas. Procure o mantenedor por um canal privado do GitHub para reportar problemas sensíveis.
-
-## Modelo de dados atual
-
-MusicHub é uma PWA local-first. Songbook, setlists, metas e histórico ficam no armazenamento local do navegador (`localStorage`). Não há autenticação, backend ou sincronização em nuvem nesta versão.
-
-Antes de testar alterações que mexam no armazenamento, exporte um backup. Nunca faça commit de backups pessoais.
+O MusicHub atual é uma PWA local-first. Songbook, setlists e histórico ficam no armazenamento do navegador. Faça backup antes de testar mudanças.

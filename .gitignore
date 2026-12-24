@@ -1,24 +1,6 @@
-# Sistema operacional
+*.json.bak
 .DS_Store
 Thumbs.db
-Desktop.ini
-
-# Editor
-.vscode/
-.idea/
-*.swp
-*.swo
-
-# Dependências e builds futuros
 node_modules/
 dist/
-build/
 android/
-
-# Backups e dados locais
-*.json.bak
-musichub-backup-*.json
-*.local
-.env
-.env.*
-!.env.example

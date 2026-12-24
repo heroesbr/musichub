@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d18">
+<meta name="description" content="MusicHub — tua estação musical pessoal.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+<title>MusicHub</title>
+<style>
+:root{
+ --bg:#070b14;--bg2:#0a1221;--panel:#101b2d;--panel2:#15243a;--panel3:#1b2d47;
+ --line:#263b58;--text:#eef5ff;--muted:#9aacc4;--blue:#3979d4;--blue2:#5da3f2;
+ --cyan:#65c8e8;--good:#78d6ad;--warn:#e9c477;--bad:#ef8290;--shadow:0 15px 40px #0007;
+ --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 82% -10%,#18355b 0,transparent 37%),linear-gradient(180deg,#080e1a 0%,var(--bg) 55%);color:var(--text);font:15px/1.48 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+button,input,select,textarea{font:inherit}
+button{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:13px;padding:11px 14px;cursor:pointer;transition:background .16s,border-color .16s,transform .08s}
+button:active{transform:scale(.98)}
+button.primary{background:linear-gradient(135deg,#3473c9,#2457a0);border-color:#4e8dde;color:white;box-shadow:0 5px 18px #1e5bab40}
+button.ghost{background:transparent}
+button.danger{color:#ffabb4;border-color:#75424d;background:#2c1822}
+button.selected{background:#234d7e;border-color:#4d8bce}
+input,select,textarea{width:100%;background:#0a1423;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--blue2);box-shadow:0 0 0 3px #428be322}
+input[type=range]{padding:0;accent-color:var(--blue2)}
+input[type=checkbox]{width:auto;accent-color:var(--blue2)}
+textarea{min-height:95px;resize:vertical}
+label{display:block;color:var(--muted);font-size:12px;margin:11px 0 5px}
+a{color:#8fc4ff}
+h1,h2,h3,p{margin-top:0}
+h2{font-size:21px;letter-spacing:-.35px;margin-bottom:9px}
+h3{font-size:16px;margin:0 0 10px}
+.app{max-width:920px;margin:auto;padding:15px 15px 106px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:7px 0 19px}
+.brand small{font-size:9px;letter-spacing:.19em;color:#8da6c7;font-weight:750}
+.brand h1{font-size:29px;line-height:1.1;letter-spacing:-1.2px;margin:2px 0 0;font-weight:780}
+.brand h1 span{color:#72b9ed}
+.top-actions{display:flex;align-items:center;gap:7px}
+.local-pill{font-size:10px;color:var(--good);border:1px solid #315b52;background:#10251f;padding:6px 9px;border-radius:99px}
+.hero{border:1px solid #294b72;border-radius:23px;padding:20px;background:linear-gradient(128deg,#172f50 0%,#10203a 56%,#101a2b 100%);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:185px;height:185px;border:1px solid #8ac6ff22;border-radius:50%;right:-62px;top:-77px;box-shadow:0 0 0 22px #8ac6ff08,0 0 0 45px #8ac6ff05}
+.eyebrow{font-size:10px;letter-spacing:.15em;color:#a5c8ed;font-weight:700}
+.hero h2{font-size:25px;margin:7px 0 5px;max-width:540px}
+.hero p{color:#b3c7e0;margin:0;max-width:540px}
+.hero-row{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-top:19px;position:relative;z-index:1}
+.kpi-label{font-size:10px;letter-spacing:.12em;color:#a3bad5}
+.kpi{font-size:30px;font-weight:800;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile,.card{background:linear-gradient(145deg,#121f33,#0f1929);border:1px solid var(--line);border-radius:var(--radius);padding:15px;min-width:0}
+.tile{text-align:left;min-height:112px;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start}
+.tile .ico{font-size:22px;line-height:1.2}
+.tile strong{margin:8px 0 2px}
+.tile small{font-size:11px;color:var(--muted)}
+.section{display:none;animation:fade .18s ease}
+.section.show{display:block}
+@keyframes fade{from{opacity:.3;transform:translateY(4px)}to{opacity:1;transform:none}}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:22px 0 12px}
+.section-head h2{margin:0}
+.subhead{font-size:11px;letter-spacing:.12em;color:#86a4c8;font-weight:750;margin:20px 0 9px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row>*{flex:1;min-width:0}
+.row .fit{flex:0 0 auto}
+.stack{display:grid;gap:9px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.muted{color:var(--muted)}
+.tiny{font-size:11px;color:var(--muted)}
+.small{font-size:13px}
+.tabs{position:fixed;z-index:20;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:4px;padding:8px 9px calc(8px + env(safe-area-inset-bottom));background:#080f1bea;backdrop-filter:blur(18px);border-top:1px solid #263a55}
+.tabs button{flex:1;max-width:145px;padding:7px 3px;border:0;background:transparent;color:#8da1bb;font-size:10px;border-radius:12px}
+.tabs button span{display:block;font-size:18px;line-height:1.25;margin-bottom:2px}
+.tabs button.active{background:#1b3b63;color:#eaf5ff}
+.tabs button.active span{color:#8dc9ff}
+.btn-row{display:flex;gap:7px;flex-wrap:wrap}
+.btn-row button{flex:1}
+.display{background:#081321;border:1px solid #263c59;border-radius:17px;padding:16px;text-align:center;margin:12px 0}
+.big{font-size:37px;font-weight:820;letter-spacing:-1.3px;font-variant-numeric:tabular-nums}
+.note{font-size:49px;line-height:1.15;font-weight:850;color:#8bcaff}
+.meter{height:9px;border-radius:99px;background:#20334b;position:relative;margin:20px 4px 15px}
+.meter:before{content:"";position:absolute;left:50%;top:-5px;height:19px;width:2px;background:#d9ecff}
+.needle{position:absolute;left:50%;top:-4px;width:4px;height:17px;border-radius:4px;background:#69d4f3;transform:translateX(-50%);transition:left .08s}
+.chord-result{font-size:22px;line-height:1.9;color:#8fc8ff;word-break:break-word}
+.pane{display:none}.pane.show{display:block}
+.segment{display:flex;gap:6px;overflow:auto;padding:2px 0 10px;scrollbar-width:none}
+.segment button{white-space:nowrap;font-size:12px;padding:9px 12px}
+.list-item{border-top:1px solid var(--line);padding:12px 0}
+.list-item:first-child{border-top:0}
+.list-item strong{display:block}
+.list-item small{color:var(--muted)}
+.tag{display:inline-block;border:1px solid var(--line);background:#101e30;color:#a9bfd9;padding:3px 8px;border-radius:8px;font-size:10px}
+.progress{height:9px;border-radius:99px;background:#24374f;overflow:hidden}
+.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3478d2,#68c7e7);border-radius:99px}
+.empty{padding:18px 10px;text-align:center;color:var(--muted);font-size:13px}
+.external{display:flex;align-items:center;justify-content:space-between;gap:12px;text-decoration:none;color:var(--text);padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--panel);margin:9px 0}
+.external small{display:block;color:var(--muted)}
+.toast{position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:50;display:none;max-width:92%;background:#142944;border:1px solid #497fb5;padding:10px 15px;border-radius:12px;box-shadow:var(--shadow)}
+.stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{background:#0b1727;border:1px solid var(--line);border-radius:13px;padding:11px}
+.stat strong{font-size:20px;display:block}
+.stat small{font-size:10px;color:var(--muted)}
+.chord-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:9px}
+.chord-card{padding:10px;background:#0a1524;border:1px solid var(--line);border-radius:13px;text-align:center}
+.chord-card strong{display:block;margin-bottom:7px;color:#a9d6ff}
+.diagram{width:100%;max-width:112px;height:auto;display:block;margin:auto}
+.checkline{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid var(--line)}
+.checkline span{flex:1}
+.modal-backdrop{position:fixed;inset:0;background:#0009;z-index:40;display:none;align-items:end;justify-content:center;padding:12px}
+.modal-backdrop.show{display:flex}
+.modal{background:#101c2d;border:1px solid #345071;border-radius:20px;padding:18px;width:min(100%,560px);max-height:85vh;overflow:auto;box-shadow:var(--shadow)}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+hr{border:0;border-top:1px solid var(--line);margin:15px 0}
+@media(min-width:650px){.app{padding:24px 22px 110px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{padding:25px}.hero h2{font-size:29px}.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="toast" id="toast" role="status"></div>
+<main class="app">
+<header class="top">
+ <div class="brand"><small>YOUR PERSONAL MUSIC STATION</small><h1>Music<span>Hub</span></h1></div>
+ <div class="top-actions"><span class="local-pill">● LOCAL</span><button class="ghost fit" aria-label="Configurações" onclick="showPage('more')">⚙</button></div>
+</header>
+
+<section id="home" class="section show">
+ <div class="hero">
+  <div class="eyebrow">TEU LABORATÓRIO MUSICAL</div><h2 id="greeting">Bora tocar?</h2>
+  <p>Um lugar só para estudar, organizar teu repertório e acompanhar tua evolução.</p>
+  <div class="hero-row"><div><div class="kpi-label">PRÁTICA HOJE</div><div class="kpi" id="todayTotal">00:00</div></div><button class="primary fit" onclick="showPage('practice')">Começar sessão →</button></div>
+ </div>
+ <div class="section-head"><h2>Atalhos</h2><span class="tag">MUSIC TOOLS</span></div>
+ <div class="grid">
+  <button class="tile" onclick="showPage('guitar');showGuitarPane('tuner')"><span class="ico">🎯</span><strong>Afinador</strong><small>Cromático pelo microfone</small></button>
+  <button class="tile" onclick="showPage('guitar');showGuitarPane('transpose')"><span class="ico">🎼</span><strong>Transpositor</strong><small>Muda o tom das cifras</small></button>
+  <button class="tile" onclick="showPage('practice');showPracticePane('metro')"><span class="ico">🥁</span><strong>Metrônomo</strong><small>BPM, compasso e tap tempo</small></button>
+  <button class="tile" onclick="showPage('guitar');showGuitarPane('chords')"><span class="ico">🎸</span><strong>Acordes</strong><small>Biblioteca de posições</small></button>
+  <button class="tile" onclick="showPage('songs')"><span class="ico">📚</span><strong>Songbook</strong><small>Teu repertório pessoal</small></button>
+  <button class="tile" onclick="showPage('practice')"><span class="ico">⏱️</span><strong>Practice Studio</strong><small>Timer, metas e histórico</small></button>
+ </div>
+ <div class="section-head"><h2>Resumo da semana</h2><button class="ghost fit" onclick="showPage('practice')">Ver tudo</button></div>
+ <div class="card">
+  <div class="stat-grid"><div class="stat"><strong id="weekSessions">0</strong><small>SESSÕES</small></div><div class="stat"><strong id="weekMinutes">0m</strong><small>TEMPO TOTAL</small></div><div class="stat"><strong id="songCount">0</strong><small>MÚSICAS</small></div></div>
+  <div class="subhead">ATIVIDADE NOS ÚLTIMOS 7 DIAS</div><div id="weekBars" class="stack"></div>
+ </div>
+ <div class="section-head"><h2>Continuar de onde parou</h2><span class="tag">DICA</span></div>
+ <div class="card"><strong>Bloco de prática de 20 minutos</strong><p class="muted small">5 min de aquecimento · 5 min de acordes e transições · 10 min trabalhando uma música do Songbook.</p><button onclick="showPage('practice')">Abrir Practice Studio</button></div>
+</section>
+
+<section id="guitar" class="section">
+ <div class="section-head"><h2>Guitar Lab</h2><span class="tag">CORDA & HARMONIA</span></div>
+ <div class="segment">
+  <button class="selected" data-gpane="tuner" onclick="showGuitarPane('tuner')">Afinador</button>
+  <button data-gpane="transpose" onclick="showGuitarPane('transpose')">Transpor</button>
+  <button data-gpane="chords" onclick="showGuitarPane('chords')">Acordes</button>
+  <button data-gpane="harmony" onclick="showGuitarPane('harmony')">Harmonia</button>
+  <button data-gpane="capo" onclick="showGuitarPane('capo')">Capotraste</button>
+ </div>
+ <div id="pane-tuner" class="pane show card">
+  <h3>Afinador cromático</h3><p class="muted small">Toca uma corda por vez, perto do microfone. O acesso ao microfone só fica ativo enquanto o afinador estiver ligado.</p>
+  <label>Afinação de referência</label><select id="tuningPreset" onchange="changeTuningPreset()"><option value="standard">Padrão — E A D G B E</option><option value="dropd">Drop D — D A D G B E</option><option value="dadgad">DADGAD — D A D G A D</option><option value="opend">Open D — D A D F# A D</option><option value="openg">Open G — D G D G B D</option><option value="custom">Personalizada (referência padrão por enquanto)</option></select>
+  <div class="display"><div class="tiny" id="tunerState">PRONTO PARA AFINAR</div><div class="note" id="noteName">—</div><div class="muted" id="frequency">— Hz</div><div class="meter"><div class="needle" id="needle"></div></div><div id="cents" class="small">0 cents</div><div id="tuneAdvice" class="tiny">Centraliza o ponteiro para afinar.</div></div>
+  <div class="btn-row"><button class="primary" id="tunerBtn" onclick="toggleTuner()">🎙 Iniciar afinador</button><button onclick="renderTuningReference()">Ver referências</button></div>
+  <div id="tuningReference" class="two" style="margin-top:10px"></div>
+  <p class="tiny">Precisão depende do microfone, ruído ambiente e harmônicos. Usa o afinador como referência e confere a estabilidade da corda.</p>
+ </div>
+ <div id="pane-transpose" class="pane card">
+  <h3>Transpositor de cifras</h3><p class="muted small">Transpõe acordes e baixos de acordes com barra, preservando extensões e qualidade.</p>
+  <div class="two"><div><label>Tom original</label><select id="fromKey"></select></div><div><label>Tom desejado</label><select id="toKey"></select></div></div>
+  <label>Sequência de acordes</label><textarea id="chords" placeholder="A  B  E  C#m&#10;F#m  D  A  E"></textarea>
+  <div class="btn-row"><button class="primary" onclick="transposeChords()">Transpor</button><button onclick="copyTranspose()">Copiar resultado</button></div>
+  <div class="display"><div class="tiny">RESULTADO</div><div id="transposeResult" class="chord-result">—</div></div>
+  <p class="tiny">Dica: separa os acordes por espaço, hífen ou quebra de linha. Ex.: A - B - E - C#m.</p>
+ </div>
+ <div id="pane-chords" class="pane card">
+  <h3>Biblioteca de acordes</h3><p class="muted small">Diagramas básicos para consulta rápida. Os desenhos mostram as cordas da 6ª (esquerda) à 1ª (direita).</p>
+  <input id="chordSearch" placeholder="Buscar acorde (ex.: C, Am, G7...)" oninput="renderChordLibrary()">
+  <div id="chordLibrary" class="chord-grid" style="margin-top:12px"></div>
+  <div id="chordDetail" class="display"><div class="muted">Seleciona um acorde para ver o diagrama.</div></div>
+ </div>
+ <div id="pane-harmony" class="pane card">
+  <h3>Gerador de progressões</h3><p class="muted small">Sugestões diatônicas para começar uma composição ou estudar harmonia.</p>
+  <div class="two"><div><label>Tonalidade</label><select id="harmonyKey"></select></div><div><label>Escala</label><select id="harmonyScale"><option value="major">Maior</option><option value="minor">Menor natural</option></select></div></div>
+  <label>Progressão</label><select id="progression"><option value="1,5,6,4">I – V – vi – IV (pop)</option><option value="1,6,4,5">I – vi – IV – V (clássica)</option><option value="6,4,1,5">vi – IV – I – V</option><option value="1,4,5,1">I – IV – V – I (base)</option><option value="2,5,1">ii – V – I</option><option value="1,6,2,5">I – vi – ii – V</option></select>
+  <button class="primary" style="width:100%;margin-top:12px" onclick="generateProgression()">Gerar progressão</button>
+  <div class="display"><div class="tiny">ACORDES SUGERIDOS</div><div id="progressionResult" class="chord-result">C – G – Am – F</div><div id="romanResult" class="tiny">I – V – vi – IV</div></div>
+ </div>
+ <div id="pane-capo" class="pane card">
+  <h3>Calculadora de capotraste</h3>
+  <div class="two"><div><label>Tom das formas que tu toca</label><select id="capoKey"></select></div><div><label>Casa do capotraste</label><input id="capoFret" type="number" min="0" max="12" value="2"></div></div>
+  <button class="primary" style="width:100%;margin-top:12px" onclick="calculateCapo()">Calcular tom soado</button>
+  <div class="display"><div class="tiny">O SOM REAL FICA EM</div><div class="note" id="capoResult">D</div><div class="tiny" id="capoExplanation">C + 2 semitons = D</div></div>
+  <div class="tiny">O cálculo considera que o capotraste eleva a tonalidade pelo número de semitons da casa.</div>
+ </div>
+</section>
+
+<section id="practice" class="section">
+ <div class="section-head"><h2>Practice Studio</h2><span class="tag">ROTINA & EVOLUÇÃO</span></div>
+ <div class="segment">
+  <button class="selected" data-ppane="timer" onclick="showPracticePane('timer')">Sessão</button>
+  <button data-ppane="metro" onclick="showPracticePane('metro')">Metrônomo</button>
+  <button data-ppane="stats" onclick="showPracticePane('stats')">Estatísticas</button>
+ </div>
+ <div id="ppane-timer" class="pane show card">
+  <h3>Registrar prática</h3>
+  <label>Foco da sessão</label><input id="practiceTask" placeholder="Ex.: Fairy — transição do refrão">
+  <div class="two"><div><label>Instrumento</label><select id="practiceInstrument"><option>Violão</option><option>Guitarra</option><option>Voz</option><option>Bateria</option><option>Teoria musical</option><option>Outro</option></select></div><div><label>Meta desta sessão</label><select id="sessionGoal"><option value="10">10 minutos</option><option value="15" selected>15 minutos</option><option value="20">20 minutos</option><option value="30">30 minutos</option><option value="45">45 minutos</option><option value="60">60 minutos</option></select></div></div>
+  <div class="display"><div class="tiny">TEMPO DE SESSÃO</div><div class="big" id="timerDisplay">00:00:00</div><div class="progress"><i id="sessionProgress"></i></div><div class="tiny" id="timerStatus" style="margin-top:9px">Pronto quando tu estiver.</div></div>
+  <div class="btn-row"><button class="primary" onclick="startPractice()">▶ Iniciar</button><button onclick="pausePractice()">Pausar</button><button onclick="finishPractice()">Finalizar e salvar</button></div>
+  <div class="tiny" style="margin-top:9px">O tempo fica salvo no histórico quando tu finalizar a sessão.</div>
+ </div>
+ <div id="ppane-metro" class="pane card">
+  <h3>Metrônomo + tap tempo</h3>
+  <div class="display"><div class="tiny">BATIDAS POR MINUTO</div><div class="big" id="bpmDisplay">80</div><input id="bpm" type="range" min="30" max="240" value="80" oninput="updateBpm(this.value)"><div class="btn-row"><button onclick="bumpBpm(-5)">−5</button><button onclick="bumpBpm(-1)">−1</button><button onclick="bumpBpm(1)">+1</button><button onclick="bumpBpm(5)">+5</button></div></div>
+  <div class="two"><div><label>Compasso</label><select id="beats"><option value="2">2/4</option><option value="3">3/4</option><option value="4" selected>4/4</option><option value="6">6/8</option></select></div><div><label>Subdivisão</label><select id="subdivision"><option value="1">Semínimas</option><option value="2">Colcheias</option><option value="3">Tercinas</option><option value="4">Semicolcheias</option></select></div></div>
+  <div class="display"><div class="tiny">BATIDA ATUAL</div><div class="big" id="beatDisplay">—</div></div>
+  <div class="btn-row"><button class="primary" id="metroBtn" onclick="toggleMetro()">▶ Iniciar</button><button id="tapBtn" onclick="tapTempo()">Tap tempo</button></div>
+  <p class="tiny" style="margin-top:10px">Toca em “Tap tempo” algumas vezes no ritmo desejado para calcular o BPM.</p>
+ </div>
+ <div id="ppane-stats" class="pane card">
+  <h3>Meta diária</h3>
+  <div class="two"><div><label>Meta em minutos por dia</label><input id="dailyGoal" type="number" min="5" max="300" step="5" value="30" onchange="saveGoal()"></div><div class="display" style="margin:10px 0"><div class="tiny">HOJE</div><div class="big" id="goalToday">0/30</div></div></div>
+  <div class="progress"><i id="goalProgress"></i></div>
+  <div class="section-head"><h3>Últimos 7 dias</h3></div><div id="statsBars" class="stack"></div>
+  <hr><h3>Histórico recente</h3><div id="historyList"></div>
+  <button class="danger" style="margin-top:12px" onclick="clearHistory()">Apagar histórico</button>
+ </div>
+</section>
+
+<section id="songs" class="section">
+ <div class="section-head"><h2>Meu Songbook</h2><button class="ghost fit" onclick="exportBackup()">Backup ↓</button></div>
+ <div class="card">
+  <h3 id="songFormTitle">Adicionar música</h3>
+  <input type="hidden" id="songId">
+  <label>Nome da música</label><input id="songName" placeholder="Ex.: Viva la Vida">
+  <label>Artista / banda</label><input id="songArtist" placeholder="Ex.: Coldplay">
+  <div class="two"><div><label>Tom original</label><input id="songOriginal" placeholder="Ex.: Ab"></div><div><label>Meu tom</label><input id="songKey" placeholder="Ex.: G"></div></div>
+  <label>Afinação</label><input id="songTuning" placeholder="Ex.: E A D G B E">
+  <label>Link de referência (opcional)</label><input id="songUrl" type="url" placeholder="https://...">
+  <label>Minhas anotações / cifras próprias</label><textarea id="songNotes" placeholder="Progressão, batida, dedilhado, observações de execução..."></textarea>
+  <div class="btn-row"><button class="primary" onclick="saveSong()">＋ Salvar música</button><button onclick="resetSongForm()">Limpar</button></div>
+ </div>
+ <div class="section-head"><h2>Repertório</h2><span id="songCountLabel" class="tag">0 músicas</span></div>
+ <div class="row"><input id="songSearch" placeholder="Buscar música ou artista..." oninput="renderSongs()"><select id="songFilter" style="max-width:140px" onchange="renderSongs()"><option value="all">Todas</option><option value="fav">Favoritas ★</option></select></div>
+ <div class="card" id="songList" style="margin-top:10px"></div>
+</section>
+
+<section id="more" class="section">
+ <div class="section-head"><h2>Mais ferramentas</h2><span class="tag">CENTRAL</span></div>
+ <div class="card">
+  <h3>Setlists</h3><p class="muted small">Monta a ordem das músicas para ensaios e apresentações. O setlist usa as músicas que estão no teu Songbook.</p>
+  <label>Nome do setlist</label><input id="setName" placeholder="Ex.: Ensaio acústico">
+  <div id="setSongChoices"></div>
+  <button class="primary" style="width:100%;margin-top:12px" onclick="createSetlist()">Criar setlist</button>
+  <div class="section-head"><h3>Meus setlists</h3></div><div id="setList" class="stack"></div>
+ </div>
+ <div class="section-head"><h2>Cifra Club</h2></div>
+ <a class="external" href="https://www.cifraclub.com.br/" target="_blank" rel="noopener"><div><strong>🎼 Cifra Club</strong><small>Cifras e repertório no serviço oficial</small></div><b>↗</b></a>
+ <a class="external" href="https://www.cifraclub.com.br/academy/" target="_blank" rel="noopener"><div><strong>🎓 Cifra Club Academy</strong><small>Cursos e aulas da tua assinatura</small></div><b>↗</b></a>
+ <div class="card"><strong>Sobre a integração</strong><p class="muted small">O MusicHub abre os serviços oficiais em separado. Não coleta senha, não copia conteúdo PRO/Academy e não contorna login. Integração profunda depende de API ou autorização da Studio Sol.</p></div>
+ <div class="section-head"><h2>Dados & configurações</h2></div>
+ <div class="card">
+  <h3>Backup e restauração</h3><p class="muted small">Exporta teu repertório, setlists, metas e histórico em JSON. Guarda uma cópia fora do celular de vez em quando.</p>
+  <div class="btn-row"><button class="primary" onclick="exportBackup()">Exportar backup</button><button onclick="$('importFile').click()">Importar backup</button></div>
+  <input id="importFile" type="file" accept="application/json" hidden onchange="importBackup(event)">
+  <hr><h3>Privacidade</h3><p class="muted small">Os dados ficam no armazenamento local do navegador. Não há conta, telemetria nem servidor externo. Limpar os dados do navegador pode apagar o Songbook; mantém backups.</p>
+  <hr><div class="row"><div><strong>MusicHub v0.5.0</strong><div class="tiny">Deep Blue Edition · PWA</div></div><span class="tag">OFFLINE READY</span></div>
+ </div>
+</section>
+</main>
+
+<nav class="tabs" aria-label="Navegação principal">
+ <button class="active" data-page="home" onclick="showPage('home')"><span>⌂</span>Início</button>
+ <button data-page="guitar" onclick="showPage('guitar')"><span>🎸</span>Guitar</button>
+ <button data-page="practice" onclick="showPage('practice')"><span>⏱</span>Prática</button>
+ <button data-page="songs" onclick="showPage('songs')"><span>♫</span>Songbook</button>
+ <button data-page="more" onclick="showPage('more')"><span>☷</span>Mais</button>
+</nav>
+
+<div class="modal-backdrop" id="modal" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modal-head"><h3 id="modalTitle">Detalhes</h3><button class="fit" onclick="closeModal()">✕</button></div><div id="modalBody"></div></div></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const KEYS=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+const FLATS={'C#':'Db','D#':'Eb','F#':'Gb','G#':'Ab','A#':'Bb'};
+const STORE={songs:'mhx_songs',sessions:'mhx_sessions',sets:'mhx_sets',goal:'mhx_goal'};
+function read(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
+function write(key,value){localStorage.setItem(key,JSON.stringify(value))}
+function toast(msg){$('toast').textContent=msg;$('toast').style.display='block';clearTimeout(toast._t);toast._t=setTimeout(()=>$('toast').style.display='none',2400)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function migrate(){
+ if(!localStorage.getItem(STORE.songs)){
+  let old=read('mh_songs',null);if(!old)old=read('musichub',[]);
+  if(Array.isArray(old))write(STORE.songs,old.map((s,i)=>({id:s.id||Date.now()+i,title:s.title||s.name||'Sem título',artist:s.artist||'',originalKey:s.originalKey||'',playKey:s.playKey||s.key||'',tuning:s.tuning||'',url:s.url||'',notes:s.notes||'',favorite:!!s.favorite})));
+ }
+ if(!localStorage.getItem(STORE.sessions)){
+  let old=read('mh_history',[]);
+  write(STORE.sessions,Array.isArray(old)?old.map((x,i)=>({id:Date.now()+i,task:x.task||'Prática livre',instrument:x.instrument||'Violão',seconds:x.seconds||0,date:x.date||new Date().toISOString()})):[]);
+ }
+ if(!localStorage.getItem(STORE.sets))write(STORE.sets,[]);
+ if(!localStorage.getItem(STORE.goal))write(STORE.goal,30);
+}
+function showPage(id){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('show',s.id===id));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='home')refreshDashboard();if(id==='songs')renderSongs();if(id==='practice'){renderHistory();refreshStats()}if(id==='more'){renderSetChoices();renderSetlists()}window.scrollTo({top:0,behavior:'smooth'})}
+function showGuitarPane(id){document.querySelectorAll('#guitar .pane').forEach(p=>p.classList.toggle('show',p.id==='pane-'+id));document.querySelectorAll('[data-gpane]').forEach(b=>b.classList.toggle('selected',b.dataset.gpane===id));if(id==='chords')renderChordLibrary();if(id==='tuner')renderTuningReference()}
+function showPracticePane(id){document.querySelectorAll('#practice .pane').forEach(p=>p.classList.toggle('show',p.id==='ppane-'+id));document.querySelectorAll('[data-ppane]').forEach(b=>b.classList.toggle('selected',b.dataset.ppane===id));if(id==='stats'){renderHistory();refreshStats()}}
+function fillKeys(){['fromKey','toKey','harmonyKey','capoKey'].forEach(id=>$(id).innerHTML=KEYS.map(k=>`<option value="${k}">${k}${FLATS[k]?' / '+FLATS[k]:''}</option>`).join(''));$('fromKey').value='C';$('toKey').value='D';$('harmonyKey').value='C';$('capoKey').value='C'}
+function noteIndex(n){n=String(n||'').replace('♯','#').replace('♭','b');let m=n.match(/^([A-G])([#b]?)/);if(!m)return -1;let i=KEYS.indexOf(m[1]+m[2]);if(i<0&&m[2]==='b')i=(KEYS.indexOf(m[1])-1+12)%12;return i}
+function preferNote(i){return KEYS[(i+12)%12]}
+function transposeToken(token,shift){
+ const m=token.match(/^([A-G])([#b]?)(.*)$/);if(!m)return token;
+ const root=noteIndex(m[1]+m[2]);if(root<0)return token;
+ let suffix=m[3],slash='';
+ const sm=suffix.match(/^(.*?)(\/([A-G])([#b]?))$/);
+ if(sm){suffix=sm[1];let bi=noteIndex(sm[3]+sm[4]);slash='/'+(bi<0?sm[3]+sm[4]:preferNote(bi+shift))}
+ return preferNote(root+shift)+suffix+slash;
+}
+function transposeText(text,shift){
+ return text.split(/(\s+|(?<=[,;|])|(?=[,;|]))/).map(part=>{
+  if(!part||/^\s+$/.test(part)||/^[,;|]$/.test(part))return part;
+  let lead=part.match(/^[([{]+/),trail=part.match(/[)\]}]+$/);
+  let pre=lead?lead[0]:'',post=trail?trail[0]:'',mid=part.slice(pre.length,part.length-post.length);
+  // Treat hyphen-separated chord labels as separators; users can also enter spaces.
+  const hy=mid.split('-');
+  return pre+hy.map(t=>transposeToken(t,shift)).join('-')+post;
+ }).join('');
+}
+function transposeChords(){let s=$('chords').value.trim();if(!s)return toast('Escreve a sequência de acordes.');let shift=(KEYS.indexOf($('toKey').value)-KEYS.indexOf($('fromKey').value)+12)%12;$('transposeResult').textContent=transposeText(s,shift);toast('Transposição calculada.')}
+async function copyTranspose(){let s=$('transposeResult').textContent;if(s==='—')return toast('Transpõe uma cifra primeiro.');try{await navigator.clipboard.writeText(s);toast('Resultado copiado!')}catch{toast('Cópia indisponível neste navegador.')}}
+
+const CHORDS={
+ 'A': [null,0,2,2,2,0], 'Am':[null,0,2,2,1,0], 'A7':[null,0,2,0,2,0],
+ 'B7':[null,2,1,2,0,2], 'Bm':[null,2,4,4,3,2], 'C':[null,3,2,0,1,0],
+ 'Cm':[null,3,5,5,4,3], 'C7':[null,3,2,3,1,0], 'D':[null,null,0,2,3,2],
+ 'Dm':[null,null,0,2,3,1], 'D7':[null,null,0,2,1,2], 'E':[0,2,2,1,0,0],
+ 'Em':[0,2,2,0,0,0], 'E7':[0,2,0,1,0,0], 'F':[1,3,3,2,1,1],
+ 'Fm':[1,3,3,1,1,1], 'G':[3,2,0,0,0,3], 'G7':[3,2,0,0,0,1],
+ 'Gm':[3,5,5,3,3,3], 'Am7':[null,0,2,0,1,0], 'Cadd9':[null,3,2,0,3,0],
+ 'Dsus2':[null,null,0,2,3,0], 'Dsus4':[null,null,0,2,3,3], 'Em7':[0,2,2,0,3,0]
+};
+function chordSvg(name,frets){
+ const active=frets.filter(x=>x!==null&&x>0),base=active.length?Math.max(1,Math.min(...active)-1):1;
+ let marks=frets.map((f,i)=>{let label=f===null?'×':f===0?'○':String(f);let y=f>0?28+(f-base+.5)*17:12;return `<text x="${15+i*16}" y="${y}" text-anchor="middle" font-size="10" fill="#a9c8e8">${label}</text>`}).join('');
+ let lines='';for(let y=28;y<=96;y+=17)lines+=`<line x1="7" y1="${y}" x2="87" y2="${y}" stroke="#58728f" stroke-width="${y===28?2:1}"/>`;
+ for(let x=7;x<=87;x+=16)lines+=`<line x1="${x}" y1="28" x2="${x}" y2="96" stroke="#829ab5" stroke-width="1"/>`;
+ let dots=frets.map((f,i)=>f>0?`<circle cx="${7+i*16}" cy="${28+(f-base+.5)*17}" r="5" fill="#65b8f0"/>`: '').join('');
+ return `<svg class="diagram" viewBox="0 0 94 112" role="img" aria-label="Diagrama de ${esc(name)}"><text x="47" y="12" text-anchor="middle" font-size="9" fill="#93aac5">${base>1?base+'ª casa':''}</text>${marks}${lines}${dots}</svg>`;
+}
+function renderChordLibrary(){let q=($('chordSearch').value||'').toLowerCase();let entries=Object.entries(CHORDS).filter(([n])=>n.toLowerCase().includes(q));$('chordLibrary').innerHTML=entries.map(([n,f])=>`<button class="chord-card" onclick="showChord('${n}')"><strong>${n}</strong>${chordSvg(n,f)}</button>`).join('')||'<div class="empty">Nenhum acorde encontrado.</div>'}
+function showChord(n){let f=CHORDS[n];$('chordDetail').innerHTML=`<div class="tiny">DIAGRAMA DO ACORDE</div><div class="note" style="font-size:35px">${n}</div>${chordSvg(n,f)}<div class="tiny">Cordas: 6ª → 1ª · × = não tocar · ○ = corda solta</div>`}
+function calculateCapo(){let root=KEYS.indexOf($('capoKey').value),fret=Math.max(0,Math.min(12,parseInt($('capoFret').value||0,10)));let out=preferNote(root+fret);$('capoResult').textContent=out;$('capoExplanation').textContent=`${$('capoKey').value} + ${fret} semitons = ${out}`}
+function generateProgression(){
+ let key=KEYS.indexOf($('harmonyKey').value),minor=$('harmonyScale').value==='minor';
+ let scale=minor?[0,2,3,5,7,8,10]:[0,2,4,5,7,9,11];
+ let qualities=minor?['m','dim','','m','m','','']:['','m','m','','','m','dim'];
+ let romans=minor?['i','ii°','III','iv','v','VI','VII']:['I','ii','iii','IV','V','vi','vii°'];
+ let nums=$('progression').value.split(',').map(Number),result=nums.map(n=>preferNote(key+scale[n-1])+qualities[n-1]);
+ $('progressionResult').textContent=result.join(' – ');$('romanResult').textContent=nums.map(n=>romans[n-1]).join(' – ');
+}
+const TUNINGS={standard:[['E2',82.407],['A2',110],['D3',146.832],['G3',195.998],['B3',246.942],['E4',329.628]],dropd:[['D2',73.416],['A2',110],['D3',146.832],['G3',195.998],['B3',246.942],['E4',329.628]],dadgad:[['D2',73.416],['A2',110],['D3',146.832],['G3',195.998],['A3',220],['D4',293.665]],opend:[['D2',73.416],['A2',110],['D3',146.832],['F#3',185],['A3',220],['D4',293.665]],openg:[['D2',73.416],['G2',98],['D3',146.832],['G3',195.998],['B3',246.942],['D4',293.665]]};
+function renderTuningReference(){let id=$('tuningPreset').value,arr=TUNINGS[id]||TUNINGS.standard;$('tuningReference').innerHTML=arr.map(x=>`<div class="stat"><strong>${x[0]}</strong><small>${x[1].toFixed(1)} Hz</small></div>`).join('')}
+function changeTuningPreset(){renderTuningReference();if(micCtx)toast('A referência mudou. Reinicia a leitura se necessário.')}
+let micStream=null,micCtx=null,micFrame=0;
+function autoPitch(buffer,sr){let size=buffer.length,rms=0;for(let i=0;i<size;i++)rms+=buffer[i]*buffer[i];rms=Math.sqrt(rms/size);if(rms<.012)return -1;let minLag=Math.floor(sr/500),maxLag=Math.min(Math.floor(sr/55),size-2),best=-1,bestCorr=0;for(let lag=minLag;lag<=maxLag;lag++){let corr=0;for(let i=0;i<size-lag;i++)corr+=buffer[i]*buffer[i+lag];corr/=size-lag;if(corr>bestCorr){bestCorr=corr;best=lag}}if(best<0||bestCorr<.01)return -1;return sr/best}
+async function toggleTuner(){if(micCtx){stopTuner();return}if(!navigator.mediaDevices?.getUserMedia)return toast('Microfone não disponível. Abre em localhost no Chrome.');try{micStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});micCtx=new(window.AudioContext||window.webkitAudioContext)();let analyser=micCtx.createAnalyser();analyser.fftSize=4096;let src=micCtx.createMediaStreamSource(micStream);src.connect(analyser);let buf=new Float32Array(analyser.fftSize);$('tunerBtn').textContent='■ Parar afinador';$('tunerState').textContent='OUVINDO MICROFONE';const loop=()=>{if(!micCtx)return;analyser.getFloatTimeDomainData(buf);let hz=autoPitch(buf,micCtx.sampleRate);if(hz>0&&hz<1000){let midi=Math.round(69+12*Math.log2(hz/440)),target=440*Math.pow(2,(midi-69)/12),cent=1200*Math.log2(hz/target),names=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];$('noteName').textContent=names[(midi%12+12)%12]+(Math.floor(midi/12)-1);$('frequency').textContent=hz.toFixed(2)+' Hz';$('cents').textContent=(cent>0?'+':'')+cent.toFixed(0)+' cents';$('needle').style.left=Math.max(3,Math.min(97,50+cent/50*45))+'%';$('tuneAdvice').textContent=Math.abs(cent)<5?'Afinada — boa!':cent<0?'Nota baixa: tensiona um pouco.':'Nota alta: afrouxa um pouco.'}else{$('frequency').textContent='Aguardando som…'}micFrame=requestAnimationFrame(loop)};loop()}catch(e){toast('Não consegui abrir o microfone. Confere a permissão do Chrome.');$('tunerState').textContent='MICROFONE INDISPONÍVEL'}}
+function stopTuner(){cancelAnimationFrame(micFrame);if(micStream)micStream.getTracks().forEach(t=>t.stop());if(micCtx)micCtx.close();micStream=null;micCtx=null;$('tunerBtn').textContent='🎙 Iniciar afinador';$('tunerState').textContent='PAUSADO';$('noteName').textContent='—';$('frequency').textContent='— Hz';$('needle').style.left='50%'}
+let metroTimer=null,metroAudio=null,beatNo=0,taps=[];
+function updateBpm(v){$('bpmDisplay').textContent=v;if(metroTimer)stopMetro()}
+function bumpBpm(n){$('bpm').value=Math.max(30,Math.min(240,+$('bpm').value+n));updateBpm($('bpm').value)}
+function metronomeClick(accent){if(!metroAudio)return;let osc=metroAudio.createOscillator(),gain=metroAudio.createGain();osc.frequency.value=accent?1320:850;gain.gain.setValueAtTime(.4,metroAudio.currentTime);gain.gain.exponentialRampToValueAtTime(.001,metroAudio.currentTime+.055);osc.connect(gain);gain.connect(metroAudio.destination);osc.start();osc.stop(metroAudio.currentTime+.06)}
+function metroTick(){let total=+$('beats').value,sub=+$('subdivision').value;beatNo++;let main=(beatNo-1)%sub===0;let count=Math.floor((beatNo-1)/sub)%total+1;$('beatDisplay').textContent=count+'/'+total+(sub>1?' · '+(((beatNo-1)%sub)+1):'');if(main)metronomeClick(count===1);else metronomeClick(false);let interval=60000/(+$('bpm').value||80)/sub;metroTimer=setTimeout(metroTick,interval)}
+function toggleMetro(){if(metroTimer){stopMetro();return}metroAudio=new(window.AudioContext||window.webkitAudioContext)();beatNo=0;$('metroBtn').textContent='■ Parar';metroTick()}
+function stopMetro(){clearTimeout(metroTimer);metroTimer=null;if(metroAudio){metroAudio.close();metroAudio=null}$('metroBtn').textContent='▶ Iniciar';$('beatDisplay').textContent='—'}
+function tapTempo(){let now=Date.now();taps=taps.filter(t=>now-t<4000);taps.push(now);if(taps.length>=3){let diffs=taps.slice(1).map((t,i)=>t-taps[i]),avg=diffs.reduce((a,b)=>a+b,0)/diffs.length,bpm=Math.round(60000/avg);$('bpm').value=Math.max(30,Math.min(240,bpm));updateBpm($('bpm').value);toast('Tap tempo: '+$('bpm').value+' BPM')}else toast('Mais '+(3-taps.length)+' toques para calcular.')}
+let practiceStarted=null,practiceElapsed=0,practiceTicker=null;
+function elapsedPractice(){return practiceElapsed+(practiceStarted?Math.floor((Date.now()-practiceStarted)/1000):0)}
+function paintTimer(){let sec=elapsedPractice();$('timerDisplay').textContent=formatTime(sec);let goal=+$('sessionGoal').value*60;$('sessionProgress').style.width=Math.min(100,sec/goal*100)+'%'}
+function formatTime(sec){sec=Math.max(0,Math.floor(sec));return [Math.floor(sec/3600),Math.floor(sec%3600/60),sec%60].map(x=>String(x).padStart(2,'0')).join(':')}
+function startPractice(){if(practiceStarted)return;practiceStarted=Date.now();$('timerStatus').textContent='Sessão em andamento';practiceTicker=setInterval(paintTimer,500)}
+function pausePractice(){if(!practiceStarted)return;practiceElapsed+=Math.floor((Date.now()-practiceStarted)/1000);practiceStarted=null;clearInterval(practiceTicker);practiceTicker=null;paintTimer();$('timerStatus').textContent='Sessão pausada'}
+function finishPractice(){pausePractice();let sec=practiceElapsed;if(sec<5)return toast('Registra pelo menos alguns segundos de prática.');let hist=read(STORE.sessions,[]);hist.unshift({id:Date.now(),task:$('practiceTask').value.trim()||'Prática livre',instrument:$('practiceInstrument').value,seconds:sec,date:new Date().toISOString()});write(STORE.sessions,hist);practiceElapsed=0;paintTimer();$('timerStatus').textContent='Sessão salva no histórico';$('practiceTask').value='';renderHistory();refreshStats();refreshDashboard();toast('Sessão registrada!')}
+function sessions(){return read(STORE.sessions,[])}
+function todaySeconds(){let today=new Date().toDateString();return sessions().filter(x=>new Date(x.date).toDateString()===today).reduce((a,x)=>a+(+x.seconds||0),0)}
+function weekData(){let out=[];for(let i=6;i>=0;i--){let d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-i);let val=sessions().filter(x=>new Date(x.date).toDateString()===d.toDateString()).reduce((a,x)=>a+(+x.seconds||0),0);out.push({label:d.toLocaleDateString('pt-BR',{weekday:'short'}).replace('.',''),seconds:val})}return out}
+function barsHTML(data){let max=Math.max(60,...data.map(x=>x.seconds));return data.map(x=>`<div class="row" style="gap:8px"><span class="tiny" style="width:34px;flex:0 0 34px">${esc(x.label)}</span><div class="progress"><i style="width:${Math.min(100,x.seconds/max*100)}%"></i></div><span class="tiny" style="width:40px;flex:0 0 40px;text-align:right">${Math.round(x.seconds/60)}m</span></div>`).join('')}
+function refreshDashboard(){let s=sessions(),week=s.filter(x=>Date.now()-new Date(x.date).getTime()<7*86400000);$('todayTotal').textContent=formatTime(todaySeconds()).slice(3);$('weekSessions').textContent=week.length;$('weekMinutes').textContent=Math.round(week.reduce((a,x)=>a+x.seconds,0)/60)+'m';$('songCount').textContent=songs().length;$('weekBars').innerHTML=barsHTML(weekData());let h=new Date().getHours();$('greeting').textContent=h<12?'Bom dia. Bora tocar?':h<18?'Boa tarde. Bora tocar?':'Boa noite. Bora tocar?'}
+function saveGoal(){let n=Math.max(5,Math.min(300,+$('dailyGoal').value||30));write(STORE.goal,n);$('dailyGoal').value=n;refreshStats()}
+function refreshStats(){let goal=read(STORE.goal,30),mins=Math.floor(todaySeconds()/60);$('dailyGoal').value=goal;$('goalToday').textContent=mins+'/'+goal;$('goalProgress').style.width=Math.min(100,mins/goal*100)+'%';$('statsBars').innerHTML=barsHTML(weekData())}
+function renderHistory(){let h=sessions();$('historyList').innerHTML=h.length?h.slice(0,25).map(x=>`<div class="list-item"><strong>${esc(x.task)}</strong><small>${esc(x.instrument)} · ${formatTime(x.seconds)} · ${new Date(x.date).toLocaleDateString('pt-BR')}</small></div>`).join(''):'<div class="empty">Nenhuma sessão salva ainda. Começa uma prática!</div>'}
+function clearHistory(){if(!confirm('Apagar todo o histórico de prática?'))return;write(STORE.sessions,[]);renderHistory();refreshStats();refreshDashboard();toast('Histórico apagado.')}
+function songs(){return read(STORE.songs,[])}
+function resetSongForm(){['songId','songName','songArtist','songOriginal','songKey','songTuning','songUrl','songNotes'].forEach(id=>$(id).value='');$('songFormTitle').textContent='Adicionar música'}
+function saveSong(){let title=$('songName').value.trim();if(!title)return toast('Coloca o nome da música.');let all=songs(),id=$('songId').value?Number($('songId').value):Date.now(),item={id,title,artist:$('songArtist').value.trim(),originalKey:$('songOriginal').value.trim(),playKey:$('songKey').value.trim(),tuning:$('songTuning').value.trim(),url:$('songUrl').value.trim(),notes:$('songNotes').value.trim(),favorite:(all.find(x=>x.id===id)||{}).favorite||false};let idx=all.findIndex(x=>x.id===id);if(idx>=0)all[idx]=item;else all.unshift(item);write(STORE.songs,all);resetSongForm();renderSongs();refreshDashboard();toast(idx>=0?'Música atualizada!':'Música adicionada!')}
+function editSong(id){let s=songs().find(x=>x.id===id);if(!s)return;$('songId').value=s.id;$('songName').value=s.title;$('songArtist').value=s.artist;$('songOriginal').value=s.originalKey;$('songKey').value=s.playKey;$('songTuning').value=s.tuning;$('songUrl').value=s.url;$('songNotes').value=s.notes;$('songFormTitle').textContent='Editar música';window.scrollTo({top:0,behavior:'smooth'})}
+function deleteSong(id){if(!confirm('Excluir esta música do Songbook?'))return;write(STORE.songs,songs().filter(s=>s.id!==id));renderSongs();renderSetChoices();refreshDashboard();toast('Música excluída.')}
+function toggleFavorite(id){write(STORE.songs,songs().map(s=>s.id===id?{...s,favorite:!s.favorite}:s));renderSongs()}
+function renderSongs(){let q=($('songSearch').value||'').toLowerCase(),filter=$('songFilter').value;let all=songs().filter(s=>(s.title+' '+s.artist).toLowerCase().includes(q)&&(filter!=='fav'||s.favorite));$('songCountLabel').textContent=songs().length+' músicas';$('songList').innerHTML=all.length?all.map(s=>`<div class="list-item"><div class="row"><div><strong>${esc(s.title)} ${s.favorite?'★':''}</strong><small>${esc(s.artist||'Artista não informado')} · Original: ${esc(s.originalKey||'—')} · Teu tom: ${esc(s.playKey||'—')}</small></div><button class="fit ghost" onclick="toggleFavorite(${s.id})">${s.favorite?'★':'☆'}</button></div>${s.tuning?`<div class="tiny">Afinação: ${esc(s.tuning)}</div>`:''}${s.notes?`<p class="small muted">${esc(s.notes).slice(0,150)}${s.notes.length>150?'…':''}</p>`:''}<div class="btn-row"><button onclick="editSong(${s.id})">Editar</button><button onclick="openSong(${s.id})">Detalhes</button><button class="danger" onclick="deleteSong(${s.id})">Excluir</button></div></div>`).join(''):'<div class="empty">Nenhuma música encontrada. Adiciona uma música acima.</div>'}
+function openSong(id){let s=songs().find(x=>x.id===id);if(!s)return;$('modalTitle').textContent=s.title;$('modalBody').innerHTML=`<p class="muted">${esc(s.artist)}</p><div class="stat-grid"><div class="stat"><small>TOM ORIGINAL</small><strong>${esc(s.originalKey||'—')}</strong></div><div class="stat"><small>TEU TOM</small><strong>${esc(s.playKey||'—')}</strong></div><div class="stat"><small>AFINAÇÃO</small><strong style="font-size:13px">${esc(s.tuning||'Padrão')}</strong></div></div><hr><p>${esc(s.notes||'Sem anotações.')}</p>${s.url?`<a href="${esc(s.url)}" target="_blank" rel="noopener">Abrir referência ↗</a>`:''}`;$('modal').classList.add('show')}
+function closeModal(){$('modal').classList.remove('show')}
+function renderSetChoices(){let a=songs();$('setSongChoices').innerHTML=a.length?a.map(s=>`<label class="checkline"><input type="checkbox" value="${s.id}" class="setChoice"><span>${esc(s.title)} <small>· ${esc(s.artist)}</small></span></label>`).join(''):'<div class="empty">Adiciona músicas ao Songbook primeiro.</div>'}
+function createSetlist(){let name=$('setName').value.trim(),ids=[...document.querySelectorAll('.setChoice:checked')].map(x=>Number(x.value));if(!name)return toast('Dá um nome para o setlist.');if(!ids.length)return toast('Seleciona pelo menos uma música.');let a=read(STORE.sets,[]);a.unshift({id:Date.now(),name,ids});write(STORE.sets,a);$('setName').value='';renderSetChoices();renderSetlists();toast('Setlist criado!')}
+function renderSetlists(){let sets=read(STORE.sets,[]),all=songs();$('setList').innerHTML=sets.length?sets.map(s=>{let names=s.ids.map(id=>all.find(x=>x.id===id)).filter(Boolean);return `<div class="card"><div class="row"><strong>${esc(s.name)}</strong><span class="tag">${names.length} músicas</span></div><ol>${names.map(x=>`<li>${esc(x.title)} <small>— ${esc(x.artist)}</small></li>`).join('')}</ol><div class="btn-row"><button onclick="exportSet(${s.id})">Exportar lista</button><button class="danger" onclick="deleteSet(${s.id})">Excluir</button></div></div>`}).join(''):'<div class="empty">Nenhum setlist criado ainda.</div>'}
+function deleteSet(id){if(!confirm('Excluir este setlist?'))return;write(STORE.sets,read(STORE.sets,[]).filter(x=>x.id!==id));renderSetlists()}
+function exportSet(id){let s=read(STORE.sets,[]).find(x=>x.id===id);if(!s)return;let a=s.ids.map(id=>songs().find(x=>x.id===id)).filter(Boolean);downloadText(s.name+'.txt',s.name+'\\n\\n'+a.map((x,i)=>(i+1)+'. '+x.title+' — '+x.artist+' [tom: '+(x.playKey||'—')+']').join('\\n'))}
+function downloadText(name,text){let blob=new Blob([text],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function exportBackup(){let data={app:'MusicHub',version:'0.5.0',exportedAt:new Date().toISOString(),songs:songs(),sessions:sessions(),sets:read(STORE.sets,[]),goal:read(STORE.goal,30)};let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='musichub-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Backup exportado. Guarda o arquivo em local seguro.')}
+function importBackup(ev){let file=ev.target.files?.[0];if(!file)return;let reader=new FileReader();reader.onload=()=>{try{let d=JSON.parse(reader.result);if(!Array.isArray(d.songs)||!Array.isArray(d.sessions))throw Error('invalid');if(!confirm('Substituir os dados locais pelo conteúdo deste backup?'))return;write(STORE.songs,d.songs);write(STORE.sessions,d.sessions);write(STORE.sets,Array.isArray(d.sets)?d.sets:[]);write(STORE.goal,Number(d.goal)||30);renderSongs();renderHistory();renderSetChoices();renderSetlists();refreshDashboard();refreshStats();toast('Backup restaurado!')}catch{toast('Arquivo inválido ou incompatível.')}ev.target.value=''};reader.readAsText(file)}
+function init(){migrate();fillKeys();renderTuningReference();renderChordLibrary();generateProgression();calculateCapo();refreshDashboard();renderSongs();renderHistory();renderSetChoices();renderSetlists();refreshStats()}
+window.addEventListener('pagehide',()=>{stopMetro();stopTuner();if(practiceTicker)clearInterval(practiceTicker)});
+init();
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body>
+</html>

@@ -1,20 +1,9 @@
 # Contribuindo com o MusicHub
 
-Obrigado por ajudar a melhorar o projeto.
+1. Crie uma branch para sua alteração.
+2. Mantenha a interface mobile-first e o tema Deep Blue.
+3. Não adicione cifras, letras, tablaturas, gravações ou materiais protegidos sem autorização.
+4. Teste no Chrome Android e em um navegador desktop.
+5. Abra um Pull Request descrevendo o que mudou e como testar.
 
-## Fluxo sugerido
-
-1. Abra uma Issue para descrever bugs ou propostas maiores.
-2. Crie uma branch a partir de `main`.
-3. Faça alterações pequenas e focadas.
-4. Teste no Chrome Android e em pelo menos um navegador desktop.
-5. Abra um Pull Request com resumo, motivação e passos de teste.
-
-## Diretrizes
-
-- Preserve a experiência mobile-first e o tema Deep Blue.
-- Mantenha o projeto leve, estático e local-first sempre que possível.
-- Não adicione dependências sem necessidade clara.
-- Não inclua cifras, letras, tablaturas, gravações ou materiais protegidos sem autorização.
-- Não inclua backups pessoais, tokens, senhas, cookies ou dados privados.
-- Atualize a documentação quando alterar recursos, armazenamento ou instalação.
+Para mudanças grandes, abra uma Issue antes de começar.

@@ -1,29 +1,22 @@
 # MusicHub
 
-**Versão atual:** 0.5.0 — Deep Blue Edition  
-**Formato:** Progressive Web App (PWA), estático e local-first.
+**Versão:** 0.5.0 — Deep Blue Edition  
+**Tipo:** PWA estático, local-first, sem dependências externas.
 
-MusicHub é uma estação musical pessoal para Android e desktop. Reúne ferramentas de violão, prática e organização de repertório em uma interface mobile-first.
+MusicHub é um painel musical pessoal para Android e desktop, com ferramentas para violão, prática e organização de repertório.
 
-## O que já existe
+## Recursos atuais
 
 - Afinador cromático pelo microfone (Web Audio API).
-- Transpositor de cifras, incluindo acordes com baixo alternativo.
-- Biblioteca de diagramas de acordes.
-- Gerador de progressões diatônicas em tonalidades maiores e menores.
-- Calculadora de capotraste.
+- Transpositor de cifras, acordes com baixo alternativo, diagramas, progressões diatônicas e calculadora de capotraste.
 - Practice Studio com cronômetro, metas, metrônomo, compassos, subdivisões e tap tempo.
-- Estatísticas e histórico de prática.
-- Songbook com busca, edição, favoritos, anotações e links de referência.
-- Setlists e exportação de listas.
-- Exportação e restauração de backup JSON.
-- PWA instalável e cache offline.
+- Estatísticas de prática.
+- Songbook para criar, editar, buscar, favoritar e organizar músicas.
+- Setlists e exportação.
+- Backup e restauração em JSON.
+- PWA com manifesto e cache offline.
 
-## Executar localmente
-
-É necessário servir os arquivos por HTTP para que o afinador e o service worker funcionem corretamente.
-
-### Android (Termux)
+## Executar no Android com Termux
 
 ```bash
 pkg update
@@ -32,45 +25,34 @@ cd ~/MusicHub
 python -m http.server 8080
 ```
 
-Abra `http://localhost:8080` no Chrome e permita o acesso ao microfone quando usar o afinador.
-
-### Desktop
-
-Com Python instalado:
-
-```bash
-python -m http.server 8080
-```
-
-Depois, abra `http://localhost:8080` no navegador.
+Abra `http://localhost:8080` no Chrome. Permita o microfone para usar o afinador.
 
 ## Instalar como aplicativo
 
-No Chrome para Android ou desktop compatível, abra o menu e escolha **Instalar app** ou **Adicionar à tela inicial**.
+No Chrome Android, abra o menu e escolha **Instalar app** ou **Adicionar à tela inicial**.
 
-## Publicação
+## Publicar no GitHub
 
-O workflow `.github/workflows/pages.yml` publica o conteúdo da branch `main` no GitHub Pages.
+1. Crie um repositório chamado `musichub`.
+2. Envie o conteúdo desta pasta para a branch `main`.
+3. Abra **Settings → Pages**.
+4. Em **Build and deployment**, escolha **GitHub Actions**.
+5. Faça um novo push na branch `main`. O workflow em `.github/workflows/pages.yml` publicará o site.
 
-1. No repositório, abra **Settings → Pages**.
-2. Em **Build and deployment**, selecione **GitHub Actions**.
-3. Faça push na branch `main` ou execute manualmente o workflow.
+O endereço publicado será semelhante a `https://SEU-USUARIO.github.io/musichub/`.
 
-O endereço esperado é `https://heroesbr.github.io/musichub/`.
+## Cifra Club e Academy
 
-## Cifra Club e direitos autorais
+O MusicHub pode reunir atalhos e referências para os serviços oficiais, além de manter no Songbook os metadados da música, suas anotações próprias e o link de origem.
 
-O MusicHub pode guardar metadados, anotações criadas pelo usuário e links para páginas oficiais. Ele não deve copiar ou redistribuir em massa letras, cifras, tablaturas, gravações, videoaulas ou conteúdo PRO/Academy. Uma integração mais profunda depende de API/documentação ou autorização da Studio Sol e deve respeitar os termos e direitos aplicáveis.
+Este projeto não copia em massa letras, cifras, tablaturas, videoaulas ou conteúdo PRO/Academy. Uma integração profunda depende de API/documentação ou autorização da Studio Sol e deve respeitar os termos e direitos aplicáveis.
 
 ## Dados e privacidade
 
-Songbook, setlists, metas e histórico ficam no `localStorage` do navegador. Não existe conta, sincronização em nuvem, telemetria ou backend nesta versão. Limpar os dados do site pode apagar essas informações; exporte backups regularmente.
+Songbook, setlists, metas e histórico ficam no `localStorage` do navegador. Limpar os dados do site pode apagar o conteúdo; exporte backups regularmente. Não há telemetria, conta ou backend nesta versão.
 
-**Não faça commit de backups JSON pessoais** nem de tokens, senhas, cookies ou outros dados privados.
+**Importante:** não publique backups JSON pessoais no repositório.
 
-## Limitações conhecidas
+## APK
 
-- Esta versão é uma PWA, não um APK nativo.
-- O Songbook não sincroniza automaticamente entre dispositivos.
-- O afinador depende da permissão e da qualidade do microfone.
-- A afinação personalizada ainda não está implementada; os presets disponíveis são referências prontas.
+Esta versão é uma PWA instalável pelo Chrome, não um APK nativo. O empacotamento Android poderá ser feito numa etapa futura, com testes e assinatura próprios.
