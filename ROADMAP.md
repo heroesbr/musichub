@@ -2,6 +2,14 @@
 
 Este roadmap é uma direção de trabalho, não uma promessa de prazo.
 
+## 0.8.0 — entregue
+
+- [x] Importar catálogo/backup mesclando com o Songbook existente.
+- [x] Evitar duplicatas por título + artista durante a mesclagem.
+- [x] Preservar e reconciliar setlists e histórico ao mesclar.
+- [x] Workflow Android com opção de APK release assinado via GitHub Actions Secrets.
+- [x] Continuar gerando APK debug quando a chave persistente ainda não estiver configurada.
+
 ## 0.7.0 — entregue
 
 - [x] APK Android gerado automaticamente pelo GitHub Actions com Capacitor.
@@ -11,10 +19,10 @@ Este roadmap é uma direção de trabalho, não uma promessa de prazo.
 - [x] Reordenação de músicas dentro de setlists.
 - [x] Backup e restauração mantidos nas versões web e Android.
 
-## Próximas melhorias — 0.8.x
+## Próximas melhorias — 0.9.x
 
-- [ ] Assinatura Android estável para atualizações sem reinstalação.
-- [ ] Testes automatizados para transposição, progressões, capotraste e backup.
+- [ ] Catálogo de repertório com metadados e links para fontes oficiais, sem copiar conteúdo protegido.
+- [ ] Testes automatizados para transposição, progressões, capotraste e importação/mesclagem de backup.
 - [ ] Revisão do afinador: estabilidade de leitura, ruído e presets.
 - [ ] Editor de afinação personalizada com validação de frequências.
 - [ ] Melhorias de acessibilidade, navegação por teclado e estados vazios.
@@ -23,7 +31,6 @@ Este roadmap é uma direção de trabalho, não uma promessa de prazo.
 ## Depois
 
 - [ ] Sincronização opcional, somente após definir backend, autenticação e modelo de privacidade.
-- [ ] Exportação/importação mais robusta com validação e migrações.
 - [ ] Integrações oficiais, somente com APIs ou autorização dos provedores.
 
 ## Princípios
