@@ -178,13 +178,31 @@ async function importChordFiles() {
   return result;
 }
 function importPastedChart() {
-  var text = document.getElementById('chartImportText').value;
-  if (!text.trim()) return toast('Cola o conteúdo da cifra no campo primeiro.');
-  var parsed = parsePlainChart(text, 'Música importada');
-  var title = parsed.title || 'Música importada';
-  var artist = parsed.artist || '';
-  var result = commitImportedCharts([Object.assign(parsed, { title: title, artist: artist })]);
-  document.getElementById('chartImportText').value = '';
+  var field = document.getElementById('chartImportText');
+  var text = String(field && field.value || '').trim();
+  if (!text) return toast('Cola o conteúdo da cifra ou o JSON no campo primeiro.');
+  var incoming = [];
+  try {
+    if (text.charAt(0) === '[' || (text.charAt(0) === '{' && /^\\{\\s*["']/.test(text))) {
+      incoming = parseChartPayload(JSON.parse(text), 'Texto colado');
+    }
+  } catch (error) {
+    chartImportStatus('O texto parece JSON, mas está inválido. Confere as aspas, vírgulas e colchetes.');
+    return toast('JSON inválido. O texto não foi importado.');
+  }
+  if (!incoming.length) {
+    var parsed = parsePlainChart(text, 'Música importada');
+    if (parsed.chart.trim()) incoming = [Object.assign(parsed, {
+      title: parsed.title || 'Música importada',
+      artist: parsed.artist || ''
+    })];
+  }
+  if (!incoming.length) {
+    chartImportStatus('Não encontrei uma cifra ou uma lista JSON válida no texto colado.');
+    return toast('Nenhuma cifra válida encontrada.');
+  }
+  var result = commitImportedCharts(incoming);
+  if (field) field.value = '';
   return result;
 }
 function exportSongbookCharts() {
