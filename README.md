@@ -13,6 +13,8 @@ MusicHub é uma estação musical pessoal para estudar, organizar repertório e 
 - Estatísticas de prática e histórico de sessões.
 - Songbook com busca, favoritos, tom original, tom de execução, afinação, gênero/estilo, links, anotações e cifras em ChordPro.
 - Leitor de cifras integrado com acordes sobre a letra, transposição, capotraste, ajuste de fonte e rolagem automática.
+- Importador local em lote para arquivos ChordPro, TXT com acordes em linhas separadas e JSON; também aceita texto colado.
+- Exportação das cifras do Songbook em JSON compatível com a restauração do MusicHub.
 - Importador de cifras em lote: arquivos ChordPro, TXT com acordes em linhas separadas e JSON; também aceita texto colado.
 - Exportação de cifras do Songbook em JSON compatível com a restauração do MusicHub.
 - Abertura de cifras pelo Songbook e pelo Modo Palco.
@@ -24,7 +26,7 @@ MusicHub é uma estação musical pessoal para estudar, organizar repertório e 
 
 ## Cifras no leitor integrado
 
-O leitor usa o formato ChordPro. No cadastro de uma música, preencha **Letra e cifra (ChordPro)** ou use o importador em lote do Songbook. usando acordes entre colchetes antes das palavras, por exemplo `[C]Trecho da letra [G]continua`. Diretivas como `{title: ...}` e `{start_of_chorus}` são aceitas. O importador processa os arquivos localmente, sem enviá-los a um servidor. Ele aceita arquivos que tu já possua e tenha direito de usar; não baixa nem copia cifras de sites. Catálogos com metadados e links continuam funcionando; sem o campo `chart`, a música aparece sem cifra interna.
+O leitor usa o formato ChordPro. No cadastro de uma música, preencha **Letra e cifra (ChordPro)** ou use o importador em lote do Songbook. ou use o importador em lote do Songbook. usando acordes entre colchetes antes das palavras, por exemplo `[C]Trecho da letra [G]continua`. Diretivas como `{title: ...}` e `{start_of_chorus}` são aceitas. O importador processa os arquivos localmente, sem enviá-los a um servidor. Ele aceita arquivos que tu já possua e tenha direito de usar; não baixa nem copia cifras de sites. Catálogos com metadados e links continuam funcionando; sem o campo `chart`, a música aparece sem cifra interna.
 
 ## Instalar o APK Android
 
