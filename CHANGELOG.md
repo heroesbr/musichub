@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.8.0 — Importação inteligente & Android assinado
+
+- Importação de backup agora oferece mesclagem com o Songbook existente, sem apagar músicas já cadastradas.
+- Duplicatas são reconhecidas por título + artista; IDs das músicas e setlists importados são reconciliados.
+- Histórico importado é mesclado sem duplicar sessões iguais.
+- GitHub Actions agora suporta APK release assinado com uma chave persistente guardada em GitHub Actions Secrets.
+- Sem os secrets de assinatura, o workflow continua gerando APK debug para testes.
+- Versionamento do app e cache PWA atualizados para 0.8.0.
+
 ## 0.7.0 — Android & Setlist Stage Update
 
 - GitHub Actions now builds an installable Android APK with Capacitor.
