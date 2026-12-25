@@ -1,6 +1,6 @@
 # MusicHub
 
-**Versão:** 0.9.0 — Deep Blue Edition  
+**Versão:** 1.0.0 — Deep Blue Edition  
 **Tipo:** PWA + aplicativo Android (Capacitor), local-first.
 
 MusicHub é uma estação musical pessoal para estudar, organizar repertório e acompanhar a prática. A versão Android é empacotada dentro de um APK e não precisa de Termux, servidor local ou aba do navegador.
@@ -13,6 +13,8 @@ MusicHub é uma estação musical pessoal para estudar, organizar repertório e 
 - Estatísticas de prática e histórico de sessões.
 - Songbook com busca, favoritos, tom original, tom de execução, afinação, gênero/estilo, links, anotações e cifras em ChordPro.
 - Leitor de cifras integrado com acordes sobre a letra, transposição, capotraste, ajuste de fonte e rolagem automática.
+- Importador de cifras em lote: arquivos ChordPro, TXT com acordes em linhas separadas e JSON; também aceita texto colado.
+- Exportação de cifras do Songbook em JSON compatível com a restauração do MusicHub.
 - Abertura de cifras pelo Songbook e pelo Modo Palco.
 - Filtro por gênero e favoritos.
 - Modo palco com leitura simplificada, metadados, ajuste de fonte e navegação na ordem de uma setlist.
@@ -22,13 +24,13 @@ MusicHub é uma estação musical pessoal para estudar, organizar repertório e 
 
 ## Cifras no leitor integrado
 
-O leitor usa o formato ChordPro. No cadastro de uma música, preencha **Letra e cifra (ChordPro)** usando acordes entre colchetes antes das palavras, por exemplo `[C]Trecho da letra [G]continua`. Diretivas como `{title: ...}` e `{start_of_chorus}` são aceitas. O leitor não baixa nem copia cifras de sites: adicione apenas material original, autorizado ou de domínio público. Catálogos com metadados e links continuam funcionando; sem o campo `chart`, a música aparece sem cifra interna.
+O leitor usa o formato ChordPro. No cadastro de uma música, preencha **Letra e cifra (ChordPro)** ou use o importador em lote do Songbook. usando acordes entre colchetes antes das palavras, por exemplo `[C]Trecho da letra [G]continua`. Diretivas como `{title: ...}` e `{start_of_chorus}` são aceitas. O importador processa os arquivos localmente, sem enviá-los a um servidor. Ele aceita arquivos que tu já possua e tenha direito de usar; não baixa nem copia cifras de sites. Catálogos com metadados e links continuam funcionando; sem o campo `chart`, a música aparece sem cifra interna.
 
 ## Instalar o APK Android
 
 1. Abra a aba **Actions** do repositório.
 2. Entre na execução mais recente de **Build MusicHub Android APK**.
-3. Na seção **Artifacts**, baixe **MusicHub-0.9.0-debug-apk**.
+3. Na seção **Artifacts**, baixe **MusicHub-1.0.0-debug-apk**.
 4. Extraia o ZIP e instale app-debug.apk no Android.
 
 Sem a chave persistente configurada, o workflow gera um APK debug para testes. Com os quatro secrets de assinatura configurados, gera um APK release assinado, que permite instalar atualizações futuras com a mesma chave. Ao migrar do APK debug 0.7.0 para o primeiro release assinado, será necessário desinstalar o debug; exporte um backup antes, pois os dados locais podem ser apagados.
