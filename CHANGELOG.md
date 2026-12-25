@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.0 — Importação de cifras em lote
+
+- Novo importador local para múltiplos arquivos `.cho`, `.pro`, `.chordpro`, `.txt` e `.json`.
+- Conversão básica de cifras com acordes em linhas separadas para ChordPro, preservando as linhas de letra.
+- Importação de texto colado e exportação das cifras do Songbook em JSON compatível com o backup do app.
+- Duplicatas são ignoradas; músicas existentes sem cifra recebem apenas o campo `chart`, preservando os demais dados.
+- O processamento ocorre no aparelho e não envia arquivos para serviços externos.
+
+
 ## 0.9.0 — Leitor ChordPro integrado
 
 - Novo leitor de cifras em tela dedicada, com acordes posicionados sobre a letra.
