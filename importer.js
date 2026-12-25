@@ -57,7 +57,7 @@ function parsePlainChart(text, fallbackTitle) {
   var meta = { title: fallbackTitle || '', artist: '', key: '', capo: 0 };
   var kept = [];
   lines.forEach(function(line) {
-    var match = line.trim().match(/^(title|song|artist|by|key|tom|capo)\s*:\s*(.*)$/i);
+    var match = line.trim().match(/^\{?(title|song|artist|by|key|tom|capo)\s*:\s*(.*?)\}?$/i);
     if (match) {
       var field = match[1].toLowerCase();
       if (field === 'title' || field === 'song') meta.title = match[2].trim() || meta.title;
