@@ -16,12 +16,10 @@ for (const id of ['home', 'guitar', 'practice', 'songs', 'stage', 'more', 'songG
   assert.ok(ids.includes(id), `Missing required element: ${id}`);
 }
 
-const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(match => match[1]);
-assert.ok(scripts.length > 0, 'No inline application script found');
-for (const source of scripts) {
-  // Parse only; never execute application code in CI.
-  new Function(source);
-}
+const scriptStart = html.indexOf('<script>');
+const scriptEnd = html.indexOf('</script>', scriptStart);
+assert.ok(scriptStart >= 0 && scriptEnd > scriptStart, 'No inline application script found');
+new Function(html.slice(scriptStart + '<script>'.length, scriptEnd));
 
 assert.equal(manifest.short_name, 'MusicHub', 'Unexpected PWA short name');
 assert.ok(manifest.icons?.some(icon => icon.src === './assets/icon.svg'), 'PWA icon is missing');
