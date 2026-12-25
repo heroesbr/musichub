@@ -6,7 +6,7 @@ const manifest = JSON.parse(readFileSync('manifest.webmanifest', 'utf8'));
 const sw = readFileSync('sw.js', 'utf8');
 const version = readFileSync('VERSION', 'utf8').trim();
 
-const ids = [...html.matchAll(/\\bid="([^"]+)"/g)].map(match => match[1]);
+const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
 const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
 assert.deepEqual(duplicates, [], 'HTML contains duplicate IDs');
 
@@ -14,7 +14,7 @@ for (const id of ['home', 'guitar', 'practice', 'songs', 'stage', 'more', 'songG
   assert.ok(ids.includes(id), `Missing required element: ${id}`);
 }
 
-const scripts = [...html.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)].map(match => match[1]);
+const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(match => match[1]);
 assert.ok(scripts.length > 0, 'No inline application script found');
 for (const source of scripts) {
   // Parse only; never execute application code in CI.
