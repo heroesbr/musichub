@@ -1,6 +1,6 @@
 # MusicHub
 
-**Versão:** 0.7.0 — Deep Blue Edition  
+**Versão:** 0.8.0 — Deep Blue Edition  
 **Tipo:** PWA + aplicativo Android (Capacitor), local-first.
 
 MusicHub é uma estação musical pessoal para estudar, organizar repertório e acompanhar a prática. A versão Android é empacotada dentro de um APK e não precisa de Termux, servidor local ou aba do navegador.
@@ -15,7 +15,7 @@ MusicHub é uma estação musical pessoal para estudar, organizar repertório e 
 - Filtro por gênero e favoritos.
 - Modo palco com leitura simplificada, metadados, ajuste de fonte e navegação na ordem de uma setlist.
 - Setlists com reordenação de músicas e abertura direta no Modo Palco.
-- Backup e restauração em JSON.
+- Backup e restauração em JSON, com opção de mesclar catálogos sem apagar teu Songbook.
 - PWA com cache offline e APK Android com arquivos incluídos no aplicativo.
 
 ## Instalar o APK Android
@@ -25,11 +25,34 @@ MusicHub é uma estação musical pessoal para estudar, organizar repertório e 
 3. Na seção **Artifacts**, baixe **MusicHub-0.7.0-debug-apk**.
 4. Extraia o ZIP e instale app-debug.apk no Android.
 
-O APK atual é de desenvolvimento (debug), para instalação direta e testes. A assinatura estável para atualizações futuras sem reinstalar será configurada separadamente; antes de trocar uma instalação debug por outra, exporte um backup do MusicHub.
+Sem a chave persistente configurada, o workflow gera um APK debug para testes. Com os quatro secrets de assinatura configurados, gera um APK release assinado, que permite instalar atualizações futuras com a mesma chave. Ao migrar do APK debug 0.7.0 para o primeiro release assinado, será necessário desinstalar o debug; exporte um backup antes, pois os dados locais podem ser apagados.
 
 ## Gerar o APK
 
-O workflow em .github/workflows/android.yml instala Node, Java e Android SDK, prepara os arquivos locais, gera o projeto Capacitor e compila app-debug.apk. Ele roda em pushes relevantes na main e também pode ser iniciado manualmente pela aba Actions.
+O workflow em `.github/workflows/android.yml` instala Node, Java e Android SDK, prepara os arquivos locais, gera o projeto Capacitor e compila o APK. Ele roda em pushes relevantes na `main` e também pode ser iniciado manualmente pela aba Actions.
+
+### Configurar assinatura permanente (uma única vez)
+
+Gere uma chave de assinatura em um computador confiável e guarde uma cópia segura offline. Não envie o arquivo da chave ao repositório nem compartilhe suas senhas:
+
+```bash
+keytool -genkeypair -v -keystore musichub-upload.jks -alias musichub -keyalg RSA -keysize 2048 -validity 10000
+```
+
+No PowerShell, copie a chave codificada em Base64:
+
+```powershell
+[Convert]::ToBase64String([IO.File]::ReadAllBytes("$PWD\\musichub-upload.jks")) | Set-Clipboard
+```
+
+No GitHub, abra **Settings → Secrets and variables → Actions → New repository secret** e crie estes quatro secrets:
+
+- `ANDROID_KEYSTORE_BASE64`: conteúdo Base64 copiado.
+- `ANDROID_KEYSTORE_PASSWORD`: senha do arquivo `.jks`.
+- `ANDROID_KEY_ALIAS`: `musichub` (ou o alias escolhido ao gerar a chave).
+- `ANDROID_KEY_PASSWORD`: senha da chave.
+
+O workflow usa os secrets diretamente no ambiente de build e não grava a chave no repositório. Se os quatro estiverem presentes, compila `assembleRelease`; se não, compila `assembleDebug`. **Faça backup da chave e das senhas:** perder a chave impede assinar atualizações compatíveis com a instalação existente.
 
 Dependências e configuração:
 - Capacitor 8
@@ -71,7 +94,7 @@ Este projeto não copia em massa letras, cifras, tablaturas, videoaulas ou conte
 
 ## Dados e privacidade
 
-Songbook, setlists, metas e histórico ficam no armazenamento local do aplicativo/navegador. Não há conta, telemetria ou backend. A versão web e o APK têm armazenamentos separados; use **Exportar backup** na versão antiga e **Importar backup** na nova para transferir seus dados.
+Songbook, setlists, metas e histórico ficam no armazenamento local do aplicativo/navegador. Não há conta, telemetria ou backend. A versão web e o APK têm armazenamentos separados; use **Exportar backup** na versão antiga e **Importar backup** na nova para transferir seus dados. Ao importar com músicas já cadastradas, confirme a mesclagem para adicionar as novas sem apagar as existentes; duplicatas são identificadas por título + artista.
 
 Limpar os dados do app/site ou desinstalar o APK pode apagar os dados locais. Exporte backups regularmente e não publique arquivos JSON pessoais no repositório.
 
