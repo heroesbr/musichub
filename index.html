@@ -115,6 +115,86 @@ h3{font-size:16px;margin:0 0 10px}
 .reader{position:fixed;inset:0;z-index:70;background:#070d18;display:none;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}.reader.show{display:flex}.reader-head,.reader-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;background:#0d1929;border-bottom:1px solid var(--line)}.reader-title{min-width:0}.reader-title strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.reader-tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:9px 12px;background:#0c1726;border-bottom:1px solid var(--line)}.reader-tools button{padding:8px 11px}.reader-tools select{width:auto;min-width:65px;padding:8px}.reader-scroll{overflow:auto;flex:1;padding:20px 17px 90px}.reader-chart{max-width:850px;margin:0 auto;line-height:1.9;overflow-wrap:anywhere}.reader-line{min-height:1.9em;display:flex;flex-wrap:wrap;align-items:flex-end;margin:0 0 8px}.chord-unit{display:inline-flex;flex-direction:column;white-space:pre-wrap}.chord-label{font-size:.76em;line-height:1.25;color:#82c5ff;font-weight:800;min-height:1.25em;white-space:pre}.chord-lyric{white-space:pre-wrap}.reader-section{color:#8fc8ff;font-weight:800;margin:20px 0 5px}.reader-empty{padding:35px 10px;text-align:center;color:var(--muted)}.reader-footer{border-top:1px solid var(--line);border-bottom:0}.reader-tools .speed{width:85px;padding:0}
 hr{border:0;border-top:1px solid var(--line);margin:15px 0}
 @media(min-width:650px){.app{padding:24px 22px 110px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{padding:25px}.hero h2{font-size:29px}.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* 1.1.0 — AMOLED + usability refresh */
+:root{
+ --bg:#000000;--bg2:#05070c;--panel:#090e18;--panel2:#101a2b;--panel3:#17243a;
+ --line:#1b2a40;--text:#f2f6ff;--muted:#9aa9bd;
+ --blue:#244d9b;--blue2:#3569c8;--cyan:#4778e8;
+ --shadow:0 16px 42px #000b;--radius:17px;
+ color-scheme:dark;
+}
+html,body{background:#000}
+body{background:radial-gradient(ellipse at 85% -18%,#0a1b39 0,transparent 34%),#000}
+.app{max-width:980px;padding:clamp(14px,3vw,26px) 16px 112px}
+.top{margin:5px 0 22px}
+.brand h1{font-size:clamp(27px,5vw,32px)}
+.brand h1 span{color:#7298e8}
+.local-pill{border-color:#244a3e;background:#07130f}
+.hero{border-color:#203d6b;background:linear-gradient(132deg,#0c1b35 0%,#091426 62%,#080d17 100%);box-shadow:0 18px 48px #000b}
+.hero:after{border-color:#7299e51f;box-shadow:0 0 0 22px #7299e50a,0 0 0 45px #7299e506}
+.eyebrow,.subhead{color:#8da9dc}
+.tile,.card{background:linear-gradient(145deg,#0b111d,#070b12);border-color:#1a273a;box-shadow:0 8px 22px #0005}
+.tile{min-height:124px;padding:16px;transition:border-color .16s,background .16s,transform .16s}
+.tile:focus-visible,button:focus-visible{outline:2px solid #6c91e8;outline-offset:2px}
+.tile:active{transform:scale(.985)}
+.tile .ico{font-size:23px}
+.tile strong{font-size:14px}
+.tile small{line-height:1.4}
+button{min-height:42px;border-color:#24334a;background:#111b2a}
+button.primary{background:linear-gradient(135deg,#244d9b,#17366f);border-color:#355da5;box-shadow:0 5px 18px #102b5a55}
+button.selected,.tabs button.active{background:#14294b;border-color:#345a9c}
+button.ghost{background:transparent}
+input,select,textarea{background:#060a11;border-color:#202e43}
+input:focus,select:focus,textarea:focus{border-color:#5278c9;box-shadow:0 0 0 3px #3569c822}
+input[type=range],input[type=checkbox]{accent-color:#527bd4}
+.tabs{background:#000e;border-top-color:#1b2638;padding:8px 9px calc(9px + env(safe-area-inset-bottom));backdrop-filter:blur(22px)}
+.tabs button{min-height:54px;color:#8b9bb3}
+.tabs button.active{color:#e6edff;border-color:transparent}
+.tabs button.active span{color:#8eafff}
+.display{background:#050910;border-color:#1b2b42}
+.note{color:#7298ee}
+.chord-result{color:#7398ec}
+.chord-card{background:#050910;border-color:#1b2b42}
+.chord-card strong{color:#7899ed}
+.progress{background:#18263b}
+.progress>i{background:linear-gradient(90deg,#315eb4,#668be0)}
+.tag{background:#0a1220;border-color:#22334d;color:#a8b9d6}
+.list-item{border-color:#1b293c}
+.stat{background:#050910;border-color:#1b293c}
+.external{background:#090e18;border-color:#202e43}
+.modal{background:#080e18;border-color:#263957}
+.reader{background:#000}
+.reader-head,.reader-tools,.reader-footer{background:#050910;border-color:#1b293c}
+.reader-chart{color:#eaf0fb}
+.reader-section{color:#8ca9ed}
+.reader .chord-label,.chord-label{color:#4778e8;font-weight:850;text-shadow:0 0 14px #315db522}
+.reader .chord-lyric{color:#edf2fc}
+.reader-tools button{min-height:38px}
+.reader-tools select{background:#080e18}
+.section-head{margin-top:25px}
+.section-head h2{letter-spacing:-.5px}
+.empty{color:#9aa9bd}
+@media(max-width:430px){
+ .app{padding-left:13px;padding-right:13px}
+ .hero{padding:17px;border-radius:20px}
+ .hero h2{font-size:23px}
+ .hero-row{align-items:center}
+ .hero-row .kpi{font-size:27px}
+ .grid{gap:8px}
+ .tile{min-height:116px;padding:13px}
+ .tile .ico{font-size:21px}
+ .tile strong{margin-top:7px}
+ .btn-row{gap:6px}
+ .btn-row button{min-width:calc(50% - 6px);font-size:13px;padding:10px 9px}
+ .reader-head{padding:10px}
+ .reader-tools{gap:5px;padding:8px}
+ .reader-scroll{padding:17px 13px 80px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
 </style>
 </head>
 <body>
@@ -438,7 +518,7 @@ function moveSetSong(setId,index,delta){let sets=read(STORE.sets,[]),set=sets.fi
 function deleteSet(id){if(!confirm('Excluir este setlist?'))return;write(STORE.sets,read(STORE.sets,[]).filter(x=>x.id!==id));renderSetlists();fillStage()}
 function exportSet(id){let s=read(STORE.sets,[]).find(x=>x.id===id);if(!s)return;let a=s.ids.map(id=>songs().find(x=>x.id===id)).filter(Boolean);downloadText(s.name+'.txt',s.name+'\\n\\n'+a.map((x,i)=>(i+1)+'. '+x.title+' — '+x.artist+' [tom: '+(x.playKey||'—')+']').join('\\n'))}
 function downloadText(name,text){let blob=new Blob([text],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-function exportBackup(){let data={app:'MusicHub',version:'1.0.0',exportedAt:new Date().toISOString(),songs:songs(),sessions:sessions(),sets:read(STORE.sets,[]),goal:read(STORE.goal,30)};let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='musichub-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Backup exportado. Guarda o arquivo em local seguro.')}
+function exportBackup(){let data={app:'MusicHub',version:'1.1.0',exportedAt:new Date().toISOString(),songs:songs(),sessions:sessions(),sets:read(STORE.sets,[]),goal:read(STORE.goal,30)};let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='musichub-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Backup exportado. Guarda o arquivo em local seguro.')}
 function importBackup(ev){let file=ev.target.files?.[0];if(!file)return;let reader=new FileReader();reader.onload=()=>{try{let d=JSON.parse(reader.result);if(!Array.isArray(d.songs)||!Array.isArray(d.sessions))throw Error('invalid');let merge=false;if(songs().length){let choice=prompt('Como importar este catálogo?\\n\\nM = mesclar e preservar teu Songbook atual.\\nS = substituir os dados locais.\\nCancelar = não importar.','M');if(choice===null)return;choice=choice.trim().toLowerCase();if(!['m','s'].includes(choice))return toast('Importação cancelada: escolha M ou S.');merge=choice==='m'}let incoming=(Array.isArray(d.songs)?d.songs:[]).map(s=>({...s,url:s.url||s.referenceUrl||s.sourceUrl||'',chart:s.chart||s.chordpro||s.chordPro||''})),current=merge?songs():[],usedIds=new Set(current.map(s=>String(s.id))),idMap=new Map(),nextId=Date.now();let key=s=>(String(s.title||'').trim().toLocaleLowerCase('pt-BR')+'::'+String(s.artist||'').trim().toLocaleLowerCase('pt-BR'));if(merge){let existing=new Map(current.map(s=>[key(s),s]));for(let i=0;i<incoming.length;i++){let s=incoming[i],match=existing.get(key(s));if(match){idMap.set(String(s.id),match.id);continue}while(usedIds.has(String(nextId)))nextId++;let id=nextId++;usedIds.add(String(id));idMap.set(String(s.id),id);let item={...s,id};current.unshift(item);existing.set(key(item),item)}let mergedSets=read(STORE.sets,[]),knownSetIds=new Set(mergedSets.map(s=>String(s.id)));for(let i=0;i<(Array.isArray(d.sets)?d.sets:[]).length;i++){let set=d.sets[i],setId=Date.now()+100000+i;while(knownSetIds.has(String(setId)))setId++;knownSetIds.add(String(setId));mergedSets.push({...set,id:setId,ids:(Array.isArray(set.ids)?set.ids:[]).map(id=>idMap.get(String(id))).filter(id=>id!==undefined)})}let oldSessions=sessions(),sessionKeys=new Set(oldSessions.map(s=>[s.task,s.instrument,s.date,s.seconds].join('|'))),addedSessions=d.sessions.filter(s=>!sessionKeys.has([s.task,s.instrument,s.date,s.seconds].join('|'))).map((s,i)=>({...s,id:Date.now()+200000+i}));write(STORE.songs,current);write(STORE.sessions,[...oldSessions,...addedSessions]);write(STORE.sets,mergedSets)}else{write(STORE.songs,incoming);write(STORE.sessions,d.sessions);write(STORE.sets,Array.isArray(d.sets)?d.sets:[]);write(STORE.goal,Number(d.goal)||30)}renderSongs();renderHistory();renderSetChoices();renderSetlists();refreshDashboard();refreshStats();fillStage();toast(merge?'Catálogo mesclado ao Songbook!':'Backup restaurado!')}catch{toast('Arquivo inválido ou incompatível.')}ev.target.value=''};reader.readAsText(file)}
 function init(){migrate();fillKeys();renderTuningReference();renderChordLibrary();generateProgression();calculateCapo();refreshDashboard();renderSongs();renderHistory();renderSetChoices();renderSetlists();refreshStats();fillStage()}
 let stageSize=17;
