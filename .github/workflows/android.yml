@@ -5,6 +5,7 @@ on:
     branches: ["main"]
     paths:
       - "index.html"
+      - "reader.js"
       - "manifest.webmanifest"
       - "sw.js"
       - "assets/**"
@@ -83,7 +84,7 @@ jobs:
         if: ${{ env.ANDROID_KEYSTORE_BASE64 != '' }}
         uses: actions/upload-artifact@v4
         with:
-          name: MusicHub-0.8.0-release-apk
+          name: MusicHub-0.9.0-release-apk
           path: android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 30
@@ -92,7 +93,7 @@ jobs:
         if: ${{ env.ANDROID_KEYSTORE_BASE64 == '' }}
         uses: actions/upload-artifact@v4
         with:
-          name: MusicHub-0.8.0-debug-apk
+          name: MusicHub-0.9.0-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
