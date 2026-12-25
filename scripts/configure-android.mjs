@@ -2,7 +2,7 @@ import { readFile, writeFile, readdir, unlink } from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
 
-const version = '0.8.0';
+const version = '0.9.0';
 const manifestPath = 'android/app/src/main/AndroidManifest.xml';
 let manifest = await readFile(manifestPath, 'utf8');
 
@@ -34,7 +34,7 @@ if (!/versionCode\s+\d+/.test(gradle) || !/versionName\s+['"][^'"]+['"]/.test(gr
   throw new Error('Could not find Android versionCode/versionName in app/build.gradle');
 }
 gradle = gradle
-  .replace(/versionCode\s+\d+/, 'versionCode 8')
+  .replace(/versionCode\s+\d+/, 'versionCode 9')
   .replace(/versionName\s+['"][^'"]+['"]/, `versionName "${version}"`);
 
 const signing = [
