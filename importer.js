@@ -7,7 +7,7 @@ function chartNorm(value) {
   return String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLocaleLowerCase('pt-BR');
 }
 function isChordToken(token) {
-  return /^(?:[A-G](?:#|b)?)(?:m|min|maj|dim|aug|sus|add|M|mM|°|ø|\\+|-)?(?:\\d{0,2})?(?:maj7|m7|M7|7M|sus2|sus4|add9|add11|add13|dim7|m7b5)?(?:\\([^)]*\\))?(?:\/[A-G](?:#|b)?)?$/.test(token);
+  return /^(?:[A-G](?:#|b)?)(?:m|min|maj|dim|aug|sus|add|M|mM|°|ø|\+|-)?(?:\d{0,2})?(?:maj7|m7|M7|7M|sus2|sus4|add9|add11|add13|dim7|m7b5)?(?:\([^)]*\))?(?:\/[A-G](?:#|b)?)?$/.test(token);
 }
 function chordLineTokens(line) {
   var matches = [...line.matchAll(/\S+/g)];
