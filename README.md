@@ -1,6 +1,6 @@
 # MusicHub
 
-**Versão:** 1.0.0 — Deep Blue Edition  
+**Versão:** 1.1.0 — AMOLED & Deep Blue Edition  
 **Tipo:** PWA + aplicativo Android (Capacitor), local-first.
 
 MusicHub é uma estação musical pessoal para estudar, organizar repertório e acompanhar a prática. A versão Android é empacotada dentro de um APK e não precisa de Termux, servidor local ou aba do navegador.
@@ -13,10 +13,9 @@ MusicHub é uma estação musical pessoal para estudar, organizar repertório e 
 - Estatísticas de prática e histórico de sessões.
 - Songbook com busca, favoritos, tom original, tom de execução, afinação, gênero/estilo, links, anotações e cifras em ChordPro.
 - Leitor de cifras integrado com acordes sobre a letra, transposição, capotraste, ajuste de fonte e rolagem automática.
-- Importador local em lote para arquivos ChordPro, TXT com acordes em linhas separadas e JSON; também aceita texto colado.
+- Importador local em lote para arquivos ChordPro, TXT com acordes em linhas separadas e JSON; também reconhece JSON e cifras em texto colado.
 - Exportação das cifras do Songbook em JSON compatível com a restauração do MusicHub.
-- Importador de cifras em lote: arquivos ChordPro, TXT com acordes em linhas separadas e JSON; também aceita texto colado.
-- Exportação de cifras do Songbook em JSON compatível com a restauração do MusicHub.
+- Interface AMOLED com fundo preto, superfícies de alto contraste e azul profundo exclusivo para acordes no leitor.
 - Abertura de cifras pelo Songbook e pelo Modo Palco.
 - Filtro por gênero e favoritos.
 - Modo palco com leitura simplificada, metadados, ajuste de fonte e navegação na ordem de uma setlist.
@@ -32,7 +31,7 @@ O leitor usa o formato ChordPro. No cadastro de uma música, preencha **Letra e 
 
 1. Abra a aba **Actions** do repositório.
 2. Entre na execução mais recente de **Build MusicHub Android APK**.
-3. Na seção **Artifacts**, baixe **MusicHub-1.0.0-debug-apk**.
+3. Na seção **Artifacts**, baixe **MusicHub-1.1.0-debug-apk**.
 4. Extraia o ZIP e instale app-debug.apk no Android.
 
 Sem a chave persistente configurada, o workflow gera um APK debug para testes. Com os quatro secrets de assinatura configurados, gera um APK release assinado, que permite instalar atualizações futuras com a mesma chave. Ao migrar do APK debug 0.7.0 para o primeiro release assinado, será necessário desinstalar o debug; exporte um backup antes, pois os dados locais podem ser apagados.
