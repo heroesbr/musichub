@@ -208,7 +208,7 @@ function importPastedChart() {
 function exportSongbookCharts() {
   var chartSongs = songs().filter(function(song) { return String(song.chart || song.chordpro || song.chordPro || '').trim(); });
   if (!chartSongs.length) return toast('Ainda não há cifras no Songbook para exportar.');
-  var data = { app: 'MusicHub', version: '1.0.0', exportedAt: new Date().toISOString(), songs: chartSongs, sessions: [], sets: [], goal: 30 };
+  var data = { app: 'MusicHub', version: '1.1.0', exportedAt: new Date().toISOString(), songs: chartSongs, sessions: [], sets: [], goal: 30 };
   var blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
   var url = URL.createObjectURL(blob), link = document.createElement('a');
   link.href = url; link.download = 'musichub-cifras-' + new Date().toISOString().slice(0,10) + '.json';
