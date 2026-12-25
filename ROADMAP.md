@@ -2,26 +2,28 @@
 
 Este roadmap é uma direção de trabalho, não uma promessa de prazo.
 
-## 0.6.0 — entregue
+## 0.7.0 — entregue
 
-- [x] Biblioteca de repertório por metadados: título, artista, gênero, afinação, tom e link oficial.
-- [x] Filtros de busca, favoritos e gênero no Songbook.
-- [x] Modo palco com leitura simplificada e notas próprias.
+- [x] APK Android gerado automaticamente pelo GitHub Actions com Capacitor.
+- [x] Aplicativo Android empacota os arquivos localmente e abre sem servidor Termux.
+- [x] Permissões nativas de microfone para o afinador.
+- [x] Modo palco integrado à ordem de uma setlist, com próxima/anterior.
+- [x] Reordenação de músicas dentro de setlists.
+- [x] Backup e restauração mantidos nas versões web e Android.
 
-## Próximas melhorias — 0.7.x
+## Próximas melhorias — 0.8.x
 
-- [ ] Modo palco integrado à ordem de uma setlist, com próxima/anterior.
-- [ ] Reordenação de músicas dentro de setlists.
-- [ ] Melhorias de acessibilidade, navegação por teclado e estados vazios.
+- [ ] Assinatura Android estável para atualizações sem reinstalação.
 - [ ] Testes automatizados para transposição, progressões, capotraste e backup.
 - [ ] Revisão do afinador: estabilidade de leitura, ruído e presets.
 - [ ] Editor de afinação personalizada com validação de frequências.
+- [ ] Melhorias de acessibilidade, navegação por teclado e estados vazios.
+- [ ] Revisar exportação de backup e compartilhamento de arquivos no Android.
 
 ## Depois
 
 - [ ] Sincronização opcional, somente após definir backend, autenticação e modelo de privacidade.
 - [ ] Exportação/importação mais robusta com validação e migrações.
-- [ ] Empacotamento Android nativo, caso faça sentido.
 - [ ] Integrações oficiais, somente com APIs ou autorização dos provedores.
 
 ## Princípios
