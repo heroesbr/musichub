@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.9.0 — Leitor ChordPro integrado
+
+- Novo leitor de cifras em tela dedicada, com acordes posicionados sobre a letra.
+- Transposição por semitons, capotraste para ajustar as formas, controle de fonte e rolagem automática com velocidade regulável.
+- Songbook salva e edita conteúdo ChordPro; botão Cifra disponível na lista e no Modo Palco.
+- Importação reconhece `referenceUrl` como link e preserva campos `chart`/`chordpro` quando presentes.
+- Leitor local e offline; o usuário adiciona conteúdo próprio, autorizado ou de domínio público.
+- APK Android e cache PWA atualizados para 0.9.0.
+
 ## 0.8.0 — Importação inteligente & Android assinado
 
 - Importação de backup agora oferece mesclagem com o Songbook existente, sem apagar músicas já cadastradas.
