@@ -1,5 +1,13 @@
 # Roadmap
 
+## 0.9.0 — entregue
+
+- [x] Leitor ChordPro interno com letra e acordes alinhados.
+- [x] Transposição, capotraste, fonte ajustável e rolagem automática.
+- [x] Integração com Songbook e Modo Palco.
+- [x] Importação reconhece links `referenceUrl` e preserva conteúdo ChordPro.
+
+
 Este roadmap é uma direção de trabalho, não uma promessa de prazo.
 
 ## 0.8.0 — entregue
@@ -19,7 +27,7 @@ Este roadmap é uma direção de trabalho, não uma promessa de prazo.
 - [x] Reordenação de músicas dentro de setlists.
 - [x] Backup e restauração mantidos nas versões web e Android.
 
-## Próximas melhorias — 0.9.x
+## Próximas melhorias — 0.10.x
 
 - [ ] Catálogo de repertório com metadados e links para fontes oficiais, sem copiar conteúdo protegido.
 - [ ] Testes automatizados para transposição, progressões, capotraste e importação/mesclagem de backup.
