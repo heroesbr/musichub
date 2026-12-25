@@ -61,7 +61,15 @@ if (signingCount === signing.length) {
 `;
     gradle = gradle.replace(/\\s*buildTypes\\s*\\{/, block + '    buildTypes {');
   }
-  gradle = gradle.replace(/release\\s*\\{/, 'release {\\n            signingConfig signingConfigs.release');
+  const buildTypesIndex = gradle.indexOf('buildTypes');
+  const releaseIndex = gradle.indexOf('release {', buildTypesIndex);
+  if (buildTypesIndex < 0 || releaseIndex < 0) {
+    throw new Error('Could not find buildTypes.release in app/build.gradle');
+  }
+  const insertAt = releaseIndex + 'release {'.length;
+  if (!gradle.slice(insertAt, insertAt + 120).includes('signingConfig')) {
+    gradle = gradle.slice(0, insertAt) + '\\n            signingConfig signingConfigs.release' + gradle.slice(insertAt);
+  }
 }
 await writeFile(gradlePath, gradle);
 
