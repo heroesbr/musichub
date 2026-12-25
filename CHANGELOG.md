@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.7.0 — Android & Setlist Stage Update
+
+- GitHub Actions now builds an installable Android APK with Capacitor.
+- The APK bundles the app locally; no Termux server or browser tab is required.
+- Android build declares microphone/audio permissions for the chromatic tuner.
+- Android launcher icon is generated from the MusicHub icon.
+- Modo Palco now follows a selected setlist, with previous/next navigation in presentation order.
+- Setlist songs can be reordered directly in the app.
+- Backup JSON and PWA cache now identify version 0.7.0.
+- PWA service worker is skipped inside the native Android app.
+
 ## 0.6.0 — Songbook & Stage Update
 
 - Songbook agora aceita gênero/estilo e filtra por gênero além de busca e favoritos.
