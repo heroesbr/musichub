@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.0 — AMOLED & Design Refresh
+
+- Redesign visual com fundo AMOLED preto real, superfícies mais limpas e hierarquia de contraste mais clara.
+- Azul profundo dedicado aos acordes no leitor de cifras, separado da cor dos demais elementos.
+- Ajustes de espaçamento, cartões, botões, navegação inferior e estados de foco para facilitar o uso no celular.
+- Importação por texto colado agora também reconhece JSON em array ou objeto, além de cifras em texto simples.
+- Cache PWA, pacote Android e metadados de backup atualizados para 1.1.0.
+
+
 ## 1.0.0 — Importação de cifras em lote
 
 - Novo importador local para múltiplos arquivos `.cho`, `.pro`, `.chordpro`, `.txt` e `.json`.
