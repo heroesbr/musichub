@@ -12,7 +12,7 @@ const permissions = [
 ];
 const permissionXml = permissions
   .filter(permission => !manifest.includes(permission))
-  .map(permission => \`    <uses-permission android:name="\${permission}" />\`)
+  .map(permission => `    <uses-permission android:name="${permission}" />`)
   .join('\n');
 
 if (permissionXml) {
@@ -35,7 +35,7 @@ if (!/versionCode\s+\d+/.test(gradle) || !/versionName\s+['"][^'"]+['"]/.test(gr
 }
 gradle = gradle
   .replace(/versionCode\s+\d+/, 'versionCode 8')
-  .replace(/versionName\s+['"][^'"]+['"]/, \`versionName "\${version}"\`);
+  .replace(/versionName\s+['"][^'"]+['"]/, `versionName "${version}"`);
 
 const signing = [
   process.env.ANDROID_KEYSTORE_BASE64,
@@ -49,7 +49,7 @@ if (signingCount !== 0 && signingCount !== signing.length) {
 }
 if (signingCount === signing.length) {
   if (!gradle.includes('signingConfigs')) {
-    const block = \`
+    const block = `
     signingConfigs {
         release {
             storeFile file("upload-key.jks")
@@ -58,7 +58,7 @@ if (signingCount === signing.length) {
             keyPassword System.getenv("ANDROID_KEY_PASSWORD")
         }
     }
-\`;
+`;
     gradle = gradle.replace(/\s*buildTypes\s*\{/, block + '    buildTypes {');
   }
   const buildTypesIndex = gradle.indexOf('buildTypes');
@@ -79,7 +79,7 @@ const sizes = { mdpi: 48, hdpi: 72, xhdpi: 96, xxhdpi: 144, xxxhdpi: 192 };
 const folders = await readdir(resourceRoot);
 
 for (const [density, size] of Object.entries(sizes)) {
-  const folder = \`mipmap-\${density}\`;
+  const folder = `mipmap-${density}`;
   if (!folders.includes(folder)) continue;
   const target = path.join(resourceRoot, folder);
   for (const name of ['ic_launcher.png', 'ic_launcher_round.png']) {
@@ -94,4 +94,4 @@ for (const name of ['ic_launcher.xml', 'ic_launcher_round.xml']) {
   }
 }
 
-console.log(\`Android manifest, microphone permissions, app icon and version \${version} configured. Signing: \${signingCount === 4 ? 'release' : 'debug'}.\`);
+console.log(`Android manifest, microphone permissions, app icon and version ${version} configured. Signing: ${signingCount === 4 ? 'release' : 'debug'}.`);
