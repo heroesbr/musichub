@@ -1,0 +1,62 @@
+import { readFile, writeFile, readdir, unlink } from 'node:fs/promises';
+import path from 'node:path';
+import sharp from 'sharp';
+
+const version = '0.7.0';
+const manifestPath = 'android/app/src/main/AndroidManifest.xml';
+let manifest = await readFile(manifestPath, 'utf8');
+
+const permissions = [
+  'android.permission.RECORD_AUDIO',
+  'android.permission.MODIFY_AUDIO_SETTINGS'
+];
+const permissionXml = permissions
+  .filter(permission => !manifest.includes(permission))
+  .map(permission => `    <uses-permission android:name="${permission}" />`)
+  .join('\n');
+
+if (permissionXml) {
+  const applicationTag = manifest.indexOf('<application');
+  if (applicationTag < 0) throw new Error('AndroidManifest.xml has no application element');
+  manifest = manifest.slice(0, applicationTag) + permissionXml + '\n' + manifest.slice(applicationTag);
+}
+if (!manifest.includes('android.hardware.microphone')) {
+  const applicationTag = manifest.indexOf('<application');
+  manifest = manifest.slice(0, applicationTag) +
+    '    <uses-feature android:name="android.hardware.microphone" android:required="false" />\n' +
+    manifest.slice(applicationTag);
+}
+await writeFile(manifestPath, manifest);
+
+const gradlePath = 'android/app/build.gradle';
+let gradle = await readFile(gradlePath, 'utf8');
+if (!/versionCode\s+\d+/.test(gradle) || !/versionName\s+['"][^'"]+['"]/.test(gradle)) {
+  throw new Error('Could not find Android versionCode/versionName in app/build.gradle');
+}
+gradle = gradle
+  .replace(/versionCode\s+\d+/, 'versionCode 7')
+  .replace(/versionName\s+['"][^'"]+['"]/, `versionName "${version}"`);
+await writeFile(gradlePath, gradle);
+
+const iconSvg = await readFile('assets/icon.svg');
+const resourceRoot = 'android/app/src/main/res';
+const sizes = { mdpi: 48, hdpi: 72, xhdpi: 96, xxhdpi: 144, xxxhdpi: 192 };
+const folders = await readdir(resourceRoot);
+
+for (const [density, size] of Object.entries(sizes)) {
+  const folder = `mipmap-${density}`;
+  if (!folders.includes(folder)) continue;
+  const target = path.join(resourceRoot, folder);
+  for (const name of ['ic_launcher.png', 'ic_launcher_round.png']) {
+    await sharp(iconSvg).resize(size, size).png().toFile(path.join(target, name));
+  }
+}
+
+const adaptiveDir = path.join(resourceRoot, 'mipmap-anydpi-v26');
+for (const name of ['ic_launcher.xml', 'ic_launcher_round.xml']) {
+  try { await unlink(path.join(adaptiveDir, name)); } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+  }
+}
+
+console.log(`Android manifest, microphone permissions, app icon and version ${version} configured.`);
