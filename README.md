@@ -1,20 +1,22 @@
 # MusicHub
 
-**Versão:** 0.5.0 — Deep Blue Edition  
+**Versão:** 0.6.0 — Deep Blue Edition  
 **Tipo:** PWA estático, local-first, sem dependências externas.
 
 MusicHub é um painel musical pessoal para Android e desktop, com ferramentas para violão, prática e organização de repertório.
 
-## Recursos atuais
+## Recursos
 
-- Afinador cromático pelo microfone (Web Audio API).
+- Afinador cromático pelo microfone, com presets de afinação.
 - Transpositor de cifras, acordes com baixo alternativo, diagramas, progressões diatônicas e calculadora de capotraste.
 - Practice Studio com cronômetro, metas, metrônomo, compassos, subdivisões e tap tempo.
-- Estatísticas de prática.
-- Songbook para criar, editar, buscar, favoritar e organizar músicas.
+- Estatísticas de prática e histórico de sessões.
+- Songbook com busca, favoritos, tom original, tom de execução, afinação, gênero/estilo, links e anotações próprias.
+- Filtro por gênero e favoritos.
+- Modo palco com leitura simplificada, metadados da música e ajuste de tamanho das anotações.
 - Setlists e exportação.
 - Backup e restauração em JSON.
-- PWA com manifesto e cache offline.
+- PWA instalável com cache offline.
 
 ## Executar no Android com Termux
 
@@ -33,13 +35,11 @@ No Chrome Android, abra o menu e escolha **Instalar app** ou **Adicionar à tela
 
 ## Publicar no GitHub
 
-1. Crie um repositório chamado `musichub`.
-2. Envie o conteúdo desta pasta para a branch `main`.
-3. Abra **Settings → Pages**.
-4. Em **Build and deployment**, escolha **GitHub Actions**.
-5. Faça um novo push na branch `main`. O workflow em `.github/workflows/pages.yml` publicará o site.
+1. Abra **Settings → Pages**.
+2. Em **Build and deployment**, escolha **GitHub Actions**.
+3. O workflow em `.github/workflows/pages.yml` publica a branch `main` a cada push.
 
-O endereço publicado será semelhante a `https://SEU-USUARIO.github.io/musichub/`.
+O endereço esperado é `https://heroesbr.github.io/musichub/`.
 
 ## Cifra Club e Academy
 
