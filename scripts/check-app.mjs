@@ -35,5 +35,10 @@ assert.equal(capacitor.appId, 'com.heroesbr.musichub', 'Unexpected Android appli
 assert.equal(capacitor.webDir, 'www', 'Unexpected Capacitor webDir');
 assert.ok(packageJson.dependencies?.['@capacitor/android'], 'Capacitor Android dependency is missing');
 assert.ok(html.includes(`version:'${version}'`), 'Backup version does not match VERSION');
+assert.ok(html.includes('--bg:#000000') && html.includes('--cyan:#4778e8'), 'AMOLED/deep-blue theme tokens are missing');
+const importerApi = new Function(importer + '; return { parseChartPayload, parsePlainChart };')();
+const pastedJson = importerApi.parseChartPayload([{ title: 'Teste', artist: 'Artista', chart: '[C]Linha de teste' }], 'Texto colado');
+assert.equal(pastedJson.length, 1, 'Pasted JSON array should be accepted');
+assert.equal(pastedJson[0].chart, '[C]Linha de teste', 'ChordPro content should be preserved');
 
 console.log(`MusicHub ${version}: app shell, JavaScript syntax, PWA metadata and Android build configuration passed.`);
