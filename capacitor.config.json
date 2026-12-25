@@ -1,0 +1,6 @@
+{
+  "appId": "com.heroesbr.musichub",
+  "appName": "MusicHub",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
