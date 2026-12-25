@@ -2,7 +2,7 @@ import { readFile, writeFile, readdir, unlink } from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
 
-const version = '0.7.0';
+const version = '0.8.0';
 const manifestPath = 'android/app/src/main/AndroidManifest.xml';
 let manifest = await readFile(manifestPath, 'utf8');
 
@@ -13,29 +13,56 @@ const permissions = [
 const permissionXml = permissions
   .filter(permission => !manifest.includes(permission))
   .map(permission => `    <uses-permission android:name="${permission}" />`)
-  .join('\n');
+  .join('\\n');
 
 if (permissionXml) {
   const applicationTag = manifest.indexOf('<application');
   if (applicationTag < 0) throw new Error('AndroidManifest.xml has no application element');
-  manifest = manifest.slice(0, applicationTag) + permissionXml + '\n' + manifest.slice(applicationTag);
+  manifest = manifest.slice(0, applicationTag) + permissionXml + '\\n' + manifest.slice(applicationTag);
 }
 if (!manifest.includes('android.hardware.microphone')) {
   const applicationTag = manifest.indexOf('<application');
   manifest = manifest.slice(0, applicationTag) +
-    '    <uses-feature android:name="android.hardware.microphone" android:required="false" />\n' +
+    '    <uses-feature android:name="android.hardware.microphone" android:required="false" />\\n' +
     manifest.slice(applicationTag);
 }
 await writeFile(manifestPath, manifest);
 
 const gradlePath = 'android/app/build.gradle';
 let gradle = await readFile(gradlePath, 'utf8');
-if (!/versionCode\s+\d+/.test(gradle) || !/versionName\s+['"][^'"]+['"]/.test(gradle)) {
+if (!/versionCode\\s+\\d+/.test(gradle) || !/versionName\\s+['"][^'"]+['"]/.test(gradle)) {
   throw new Error('Could not find Android versionCode/versionName in app/build.gradle');
 }
 gradle = gradle
-  .replace(/versionCode\s+\d+/, 'versionCode 7')
-  .replace(/versionName\s+['"][^'"]+['"]/, `versionName "${version}"`);
+  .replace(/versionCode\\s+\\d+/, 'versionCode 8')
+  .replace(/versionName\\s+['"][^'"]+['"]/, `versionName "${version}"`);
+
+const signing = [
+  process.env.ANDROID_KEYSTORE_BASE64,
+  process.env.ANDROID_KEYSTORE_PASSWORD,
+  process.env.ANDROID_KEY_ALIAS,
+  process.env.ANDROID_KEY_PASSWORD
+];
+const signingCount = signing.filter(Boolean).length;
+if (signingCount !== 0 && signingCount !== signing.length) {
+  throw new Error('Android signing secrets are incomplete. Configure all four ANDROID_* secrets or none.');
+}
+if (signingCount === signing.length) {
+  if (!gradle.includes('signingConfigs')) {
+    const block = `
+    signingConfigs {
+        release {
+            storeFile file("upload-key.jks")
+            storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")
+            keyAlias System.getenv("ANDROID_KEY_ALIAS")
+            keyPassword System.getenv("ANDROID_KEY_PASSWORD")
+        }
+    }
+`;
+    gradle = gradle.replace(/\\s*buildTypes\\s*\\{/, block + '    buildTypes {');
+  }
+  gradle = gradle.replace(/release\\s*\\{/, 'release {\\n            signingConfig signingConfigs.release');
+}
 await writeFile(gradlePath, gradle);
 
 const iconSvg = await readFile('assets/icon.svg');
@@ -59,4 +86,4 @@ for (const name of ['ic_launcher.xml', 'ic_launcher_round.xml']) {
   }
 }
 
-console.log(`Android manifest, microphone permissions, app icon and version ${version} configured.`);
+console.log(`Android manifest, microphone permissions, app icon and version ${version} configured. Signing: ${signingCount === 4 ? 'release' : 'debug'}.`);
