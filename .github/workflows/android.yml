@@ -20,6 +20,11 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+      ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -50,21 +55,44 @@ jobs:
       - name: Generate Android project
         run: npx cap add android
 
+      - name: Restore persistent Android signing key
+        if: ${{ env.ANDROID_KEYSTORE_BASE64 != '' }}
+        run: |
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android/app/upload-key.jks
+          test -s android/app/upload-key.jks
+
       - name: Apply MusicHub Android configuration
         run: npm run android:configure
 
       - name: Sync Capacitor project
         run: npx cap sync android
 
-      - name: Build debug APK
+      - name: Build signed release APK
+        if: ${{ env.ANDROID_KEYSTORE_BASE64 != '' }}
+        run: |
+          cd android
+          ./gradlew assembleRelease --no-daemon
+
+      - name: Build installable debug APK
+        if: ${{ env.ANDROID_KEYSTORE_BASE64 == '' }}
         run: |
           cd android
           ./gradlew assembleDebug --no-daemon
 
-      - name: Upload APK
+      - name: Upload signed release APK
+        if: ${{ env.ANDROID_KEYSTORE_BASE64 != '' }}
         uses: actions/upload-artifact@v4
         with:
-          name: MusicHub-0.7.0-debug-apk
+          name: MusicHub-0.8.0-release-apk
+          path: android/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload debug APK
+        if: ${{ env.ANDROID_KEYSTORE_BASE64 == '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: MusicHub-0.8.0-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
