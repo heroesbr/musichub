@@ -183,7 +183,7 @@ function importPastedChart() {
   if (!text) return toast('Cola o conteúdo da cifra ou o JSON no campo primeiro.');
   var incoming = [];
   try {
-    if (text.charAt(0) === '[' || (text.charAt(0) === '{' && /^\\{\\s*["']/.test(text))) {
+    if (/^\\[\\s*(?:\\{|\\])/.test(text) || /^\\{\\s*"/.test(text)) {
       incoming = parseChartPayload(JSON.parse(text), 'Texto colado');
     }
   } catch (error) {
